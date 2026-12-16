@@ -16,7 +16,7 @@
   const shadow = host.attachShadow({ mode: 'closed' });
 
   const LOGO_URL = chrome.runtime.getURL('icons/logo-evisa.svg');
-  const BP_LOGO_URL = chrome.runtime.getURL('icons/backpack-logo-dark.svg');
+  const BP_LOGO_URL = chrome.runtime.getURL('icons/backpack-travel-dark.png');
   const ICON_URL = chrome.runtime.getURL('icons/icon48.png');
 
   const style = document.createElement('style');
@@ -301,7 +301,7 @@
       letter-spacing: -0.01em;
     }
     .foot-brand a:hover { opacity: 0.85; }
-    .foot-brand img { height: 15px; width: auto; display: block; transform: translateY(2px); }
+    .foot-brand img { height: 22px; width: auto; display: block; }
     .foot-brand .tld { font-size: 11.5px; color: #0088D2; font-weight: 700; }
     .foot-links {
       display: flex;
@@ -1042,7 +1042,7 @@
           <div class="foot-brand">
             <span>${esc(state.remoteHints?.brand?.brandBy || 'от')}</span>
             <a href="${esc(safeBackpackUrl(state.remoteHints?.brand?.brandUrl, 'https://backpack.travel/'))}" target="_blank" rel="noopener noreferrer" title="backpack.travel">
-              <img src="${BP_LOGO_URL}" alt="backpack.travel" /><span class="tld">.travel</span>
+              <img src="${BP_LOGO_URL}" alt="backpack.travel" />
             </a>
           </div>
           <div class="foot-links">
