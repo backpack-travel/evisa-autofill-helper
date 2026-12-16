@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eVisa Autofill Helper от backpack.travel — открытый помощник для виз и карт въезда</title>
+  <meta name="description" content="Бесплатное open-source расширение для Chrome, Edge, Opera и Firefox от backpack.travel. Заполняйте официальные электронные визы и цифровые карты въезда в 48 стран локально в браузере. Подходит для граждан 190+ стран на 14 языках." />
+  <link rel="canonical" href="https://backpack-travel.github.io/evisa-autofill-helper/ru/" />
+  <link rel="alternate" hreflang="en" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <link rel="alternate" hreflang="ru" href="https://backpack-travel.github.io/evisa-autofill-helper/ru/" />
+  <link rel="alternate" hreflang="de" href="https://backpack-travel.github.io/evisa-autofill-helper/de/" />
+  <link rel="alternate" hreflang="es" href="https://backpack-travel.github.io/evisa-autofill-helper/es/" />
+  <link rel="alternate" hreflang="fr" href="https://backpack-travel.github.io/evisa-autofill-helper/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://backpack-travel.github.io/evisa-autofill-helper/pt/" />
+  <link rel="alternate" hreflang="it" href="https://backpack-travel.github.io/evisa-autofill-helper/it/" />
+  <link rel="alternate" hreflang="tr" href="https://backpack-travel.github.io/evisa-autofill-helper/tr/" />
+  <link rel="alternate" hreflang="x-default" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <link rel="icon" type="image/png" href="../assets/store-icon-128x128.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="eVisa Autofill Helper от backpack.travel — открытый помощник для виз и карт въезда" />
+  <meta property="og:description" content="Open-source расширение для автозаполнения официальных e-Visa и карт въезда в 48 странах локально в браузере. Создано backpack.travel." />
+  <meta property="og:url" content="https://backpack-travel.github.io/evisa-autofill-helper/ru/" />
+  <meta property="og:image" content="https://backpack-travel.github.io/evisa-autofill-helper/assets/screenshot-1-autofill-1280x800.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "eVisa Autofill Helper by backpack.travel",
+    "inLanguage": "ru",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Edge, Opera, Firefox",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://backpack-travel.github.io/evisa-autofill-helper/ru/",
+    "author": {
+      "@type": "Organization",
+      "name": "backpack.travel",
+      "url": "https://backpack.travel/ru/"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+    h1, h2, h3, .h-font { font-family: 'Montserrat', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    a { color: #0284c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { background: #052539; border-bottom: 1px solid rgba(56,189,248,0.22); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-sep { width: 1px; height: 24px; background: rgba(186,230,253,0.24); }
+    .bp-header-logo { display: inline-flex; align-items: center; text-decoration: none; }
+    .bp-header-logo img { height: 20px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: #bae6fd; white-space: nowrap; }
+    .nav-links a:hover { color: #fff; }
+    .lang-bar { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,0.07); border: 1px solid rgba(186,230,253,0.2); border-radius: 8px; padding: 3px; }
+    .lang-pill { font-size: 11px; font-weight: 600; color: #bae6fd; padding: 3px 5px; border-radius: 5px; text-decoration: none; line-height: 1.2; }
+    .lang-pill:hover { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; }
+    .lang-pill.active { background: #0088D2; color: #fff; }
+    .hero { background: linear-gradient(135deg, #041c2c 0%, #082f49 52%, #0369a1 100%); color: #fff; padding: 60px 0 54px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .nav-sep { display: none; } }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; background: rgba(56,189,248,0.16); border: 1px solid rgba(125,211,252,0.4); font-size: 13px; font-weight: 600; color: #e0f2fe; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(27px, 3.8vw, 40px); line-height: 1.15; margin: 0 0 16px; }
+    .hero p { font-size: 16px; color: #dbeafe; margin: 0 0 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: transform .12s, background .12s; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: #0088D2; color: #fff; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+    .hero-img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2); display: block; }
+    section { padding: 52px 0; }
+    .section-title { font-size: 27px; color: #052539; margin: 0 0 10px; }
+    .section-sub { color: #475569; margin: 0 0 26px; font-size: 15.5px; max-width: 760px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(8,47,73,0.04); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #082f49; }
+    .card p { margin: 0; font-size: 14px; color: #475569; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .shots img { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 28px rgba(8,47,73,0.1); display: block; }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .res-card { display: block; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px 20px; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
+    .res-card:hover { text-decoration: none; border-color: #0284c7; box-shadow: 0 8px 22px rgba(2,132,199,0.12); }
+    .res-card strong { display: block; color: #0284c7; font-size: 15.5px; margin-bottom: 5px; }
+    .res-card span { font-size: 13.5px; color: #475569; }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    td:first-child { white-space: nowrap; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .iso { display: inline-block; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 1px 6px; border-radius: 5px; margin-left: 4px; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
+    code { font-size: 12.5px; color: #0f172a; background: #f1f5f9; padding: 2px 6px; border-radius: 5px; }
+    .disclaimer { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px 20px; color: #78350f; font-size: 14px; }
+    footer { background: #052539; color: #cbd5e1; padding: 18px 0; font-size: 13px; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .foot-brand { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .foot-brand img { height: 22px; width: auto; display: block; }
+    .foot-links { display: flex; gap: 15px; flex-wrap: wrap; }
+    .foot-links a { color: #bae6fd; }
+    .foot-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="nav-left">
+        <a class="nav-brand" href="https://backpack-travel.github.io/evisa-autofill-helper/ru/">
+          <img src="../assets/store-icon-128x128.png" alt="eVisa Autofill Helper" width="34" height="34" style="border-radius:8px;" />
+          <div>
+            <div class="h-font" style="font-weight:700;font-size:16px;line-height:1.1;">eVisa <span style="color:#38bdf8;">Autofill Helper</span></div>
+            <div style="font-size:11px;color:#94a3b8;">Open-source от backpack.travel</div>
+          </div>
+        </a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="bp-header-logo" href="https://backpack.travel/ru/" aria-label="backpack.travel">
+          <img src="../assets/backpack-travel-logo.svg" alt="backpack.travel" height="22" />
+        </a>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="backpack.travel resources">
+          <a href="https://backpack.travel/ru/visa-free/">Визы</a>
+          <a href="https://backpack.travel/ru/entry-rules/">Правила въезда</a>
+          <a href="https://backpack.travel/ru/countries/">Страны</a>
+          <a href="https://backpack.travel/ru/routes/">Маршруты</a>
+          <a href="https://github.com/backpack-travel/evisa-autofill-helper">GitHub</a>
+        </nav>
+        <div class="lang-bar" aria-label="Language switcher"><a class="lang-pill" href="../" hreflang="en" title="English">EN</a><a class="lang-pill active" href="../ru/" hreflang="ru" title="Русский">RU</a><a class="lang-pill" href="../de/" hreflang="de" title="Deutsch">DE</a><a class="lang-pill" href="../es/" hreflang="es" title="Español">ES</a><a class="lang-pill" href="../fr/" hreflang="fr" title="Français">FR</a><a class="lang-pill" href="../pt/" hreflang="pt" title="Português">PT</a><a class="lang-pill" href="../it/" hreflang="it" title="Italiano">IT</a><a class="lang-pill" href="../tr/" hreflang="tr" title="Türkçe">TR</a></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">Для граждан 190+ стран &bull; 14 языков &bull; Open Source (MIT)</div>
+        <h1>Заполняйте официальные e-Visa и карты въезда локально за секунды</h1>
+        <p>Отсканируйте паспорт прямо в Chrome, Edge, Opera или Firefox, перетащите PDF авиабилета или отеля и заполняйте многошаговые государственные анкеты на <strong>48 проверенных официальных порталах</strong> — от <a href="https://backpack.travel/ru/" style="color:#38bdf8;font-weight:600;">backpack.travel</a>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/backpack-travel/evisa-autofill-helper">Исходный код на GitHub</a>
+          <a class="btn btn-ghost" href="https://backpack.travel/ru/visa-free/">Проверить визы на backpack.travel</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="../assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper от backpack.travel — открытый помощник для виз и карт въезда" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Зачем путешественникам eVisa Autofill Helper</h2>
+      <p class="section-sub">Создано для граждан любых стран мира с полной локальной приватностью — фото паспорта и брони не покидают ваш браузер.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Локальное распознавание на устройстве</h3>
+          <p>Распознавание паспорта и разбор PDF авиабилетов и отелей выполняются полностью в браузере. Персональные данные хранятся только в памяти сессии и стираются при закрытии браузера.</p>
+        </div>
+        <div class="card">
+          <h3>48 официальных порталов</h3>
+          <p>Прямые ссылки на настоящие государственные сайты без посредников и скрытых комиссий. Каталог синхронизирован со <a href="https://backpack.travel/ru/entry-rules/">справочником правил въезда на backpack.travel</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Подходит для 190+ гражданств</h3>
+          <p>Работает с любым загранпаспортом и поддерживает 14 языков интерфейса: русский, английский, немецкий, испанский, французский, итальянский, португальский, турецкий, арабский, фарси, хинди, китайский, японский и корейский.</p>
+        </div>
+        <div class="card">
+          <h3>Встроенная защита от ошибок</h3>
+          <p>Никогда не вводит проверочные коды, оплату и юридические декларации; не нажимает «Оплатить» или «Отправить»; предупреждает о предвыбранных опасных ответах «Да» про карантин или судимости.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+      <h2 class="section-title">Как это выглядит</h2>
+      <p class="section-sub">Работает в Chrome, Microsoft Edge, Opera и Firefox.</p>
+      <div class="shots">
+        <img src="../assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper" loading="lazy" />
+        <img src="../assets/screenshot-2-sidepanel-1280x800.png" alt="Side panel 3-step passport and PDF upload" loading="lazy" />
+        <img src="../assets/screenshot-3-safety-1280x800.png" alt="Safety guardrails for Yes/No visa questions" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Визы и путеводители на backpack.travel</h2>
+      <p class="section-sub">Перед подачей проверьте актуальные визовые правила, допустимые сроки пребывания и гиды по странам для вашего паспорта.</p>
+      <div class="resources-grid">
+        <a class="res-card" href="https://backpack.travel/ru/visa-free/">
+          <strong>Безвизовые страны и e-Visa</strong>
+          <span>Проверьте, куда можно без визы, где нужна электронная виза или карта въезда по вашему паспорту на backpack.travel.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/ru/entry-rules/">
+          <strong>Официальные правила въезда</strong>
+          <span>Актуальные требования въезда, сроки подачи цифровых карт прибытия и процедуры в аэропортах мира.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/ru/countries/">
+          <strong>Путеводители по странам</strong>
+          <span>Города, достопримечательности, бюджеты и практические советы для поездок в 190+ стран.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/ru/routes/">
+          <strong>Готовые маршруты путешествий</strong>
+          <span>Продуманные маршруты по дням и идеи поездок от редакции и путешественников backpack.travel.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <h2 class="section-title">Поддерживаемые официальные порталы (48)</h2>
+      <p class="section-sub">Каждый домен ниже — официальный государственный сайт без посредников. Переходите по ссылкам на визовые страницы <a href="https://backpack.travel/ru/visa-free/">backpack.travel</a>, чтобы уточнить требования и сроки.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Страна</th>
+              <th>Официальный портал</th>
+              <th>Тип</th>
+              <th>Официальный домен</th>
+              <th>Виза и въезд</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>Китай</strong> <span class="iso">CN</span></td>
+            <td>China Foreigner Arrival Card (NIA)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>s.nia.gov.cn</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/china/visa/">Китай: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Таиланд</strong> <span class="iso">TH</span></td>
+            <td>Thailand Digital Arrival Card (TDAC)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>tdac.immigration.go.th</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/thailand/visa/">Таиланд: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Сингапур</strong> <span class="iso">SG</span></td>
+            <td>SG Arrival Card (SGAC)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>eservices.ica.gov.sg</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/singapore/visa/">Сингапур: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Шри-Ланка</strong> <span class="iso">LK</span></td>
+            <td>Sri Lanka Electronic Travel Authorization (ETA)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>eta.gov.lk</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/sri-lanka/visa/">Шри-Ланка: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Куба</strong> <span class="iso">CU</span></td>
+            <td>D&#39;Viajeros (обязательная анкета въезда)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>dviajeros.mitrans.gob.cu</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/cuba/visa/">Куба: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Камбоджа</strong> <span class="iso">KH</span></td>
+            <td>Cambodia e-Arrival (CeA)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>arrival.gov.kh</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/cambodia/visa/">Камбоджа: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Индия</strong> <span class="iso">IN</span></td>
+            <td>Indian e-Visa (e-Tourist)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>indianvisaonline.gov.in</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/india/visa/">Индия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Кения</strong> <span class="iso">KE</span></td>
+            <td>Kenya Electronic Travel Authorization (eTA)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>etakenya.go.ke</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/kenya/visa/">Кения: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Тайвань</strong> <span class="iso">TW</span></td>
+            <td>TWAC Taiwan Arrival Card</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>twac.immigration.gov.tw</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/entry-rules/">Тайвань: правила въезда</a></td>
+          </tr>
+          <tr>
+            <td><strong>Вьетнам</strong> <span class="iso">VN</span></td>
+            <td>Vietnam National Electronic Visa System</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.gov.vn</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/vietnam/visa/">Вьетнам: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Малайзия</strong> <span class="iso">MY</span></td>
+            <td>Malaysia Digital Arrival Card (MDAC)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>imigresen-online.imi.gov.my</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/malaysia/visa/">Малайзия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Индонезия</strong> <span class="iso">ID</span></td>
+            <td>All Indonesia Digital Arrival Card</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>allindonesia.imigrasi.go.id</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/indonesia/visa/">Индонезия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Индонезия</strong> <span class="iso">ID</span></td>
+            <td>Indonesia e-VOA (Imigrasi)</td>
+            <td><span class="pill">Онлайн-анкета</span></td>
+            <td><code>evisa.imigrasi.go.id</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/indonesia/visa/">Индонезия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Камбоджа</strong> <span class="iso">KH</span></td>
+            <td>Cambodia e-Visa (Tourist T-Class)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.gov.kh</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/cambodia/visa/">Камбоджа: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Египет</strong> <span class="iso">EG</span></td>
+            <td>Egypt e-Visa Portal</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>visa2egypt.gov.eg</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/egypt/visa/">Египет: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Оман</strong> <span class="iso">OM</span></td>
+            <td>Oman Royal Police e-Visa (ROP)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.rop.gov.om</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/oman/visa/">Оман: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Маврикий</strong> <span class="iso">MU</span></td>
+            <td>Mauritius All-in-One Travel Digital Form</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>safemauritius.govmu.org</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/mauritius/visa/">Маврикий: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Танзания</strong> <span class="iso">TZ</span></td>
+            <td>Tanzania Immigration e-Visa</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>visa.immigration.go.tz</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/tanzania/visa/">Танзания: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Непал</strong> <span class="iso">NP</span></td>
+            <td>Nepal Online Tourist Visa (Pre-Arrival)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>nepaliport.immigration.gov.np</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/nepal/visa/">Непал: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Ямайка</strong> <span class="iso">JM</span></td>
+            <td>Jamaica Electronic C5 Immigration/Customs Form</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>enterjamaica.gov.jm</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/jamaica/visa/">Ямайка: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Колумбия</strong> <span class="iso">CO</span></td>
+            <td>Colombia Check-Mig</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>apps.migracioncolombia.gov.co</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/colombia/visa/">Колумбия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Доминиканская Республика</strong> <span class="iso">DO</span></td>
+            <td>Dominican Republic E-Ticket</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>eticket.migracion.gob.do</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/dominican-republic/visa/">Доминиканская Республика: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Филиппины</strong> <span class="iso">PH</span></td>
+            <td>Philippines eTravel (eGovPH)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>etravel.gov.ph</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/philippines/visa/">Филиппины: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Республика Корея</strong> <span class="iso">KR</span></td>
+            <td>Korea Electronic Arrival Card (e-Arrival)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>e-arrivalcard.go.kr</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/south-korea/visa/">Республика Корея: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Новая Зеландия</strong> <span class="iso">NZ</span></td>
+            <td>New Zealand Traveller Declaration (NZTD)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>travellerdeclaration.govt.nz</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/new-zealand/visa/">Новая Зеландия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Азербайджан</strong> <span class="iso">AZ</span></td>
+            <td>Azerbaijan ASAN Visa</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.gov.az</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/azerbaijan/visa/">Азербайджан: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Мексика</strong> <span class="iso">MX</span></td>
+            <td>Mexico Electronic Authorization (SAE — INM)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>inm.gob.mx</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/mexico/visa/">Мексика: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Лаос</strong> <span class="iso">LA</span></td>
+            <td>Lao Official eVisa</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>laoevisa.gov.la</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/laos/visa/">Лаос: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Узбекистан</strong> <span class="iso">UZ</span></td>
+            <td>Uzbekistan Official e-Visa Portal</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>e-visa.gov.uz</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/uzbekistan/visa/">Узбекистан: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Сейшельские о-ва</strong> <span class="iso">SC</span></td>
+            <td>Seychelles Electronic Border System (SEBS)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>seychelles.govtas.com</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/seychelles/visa/">Сейшельские о-ва: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Саудовская Аравия</strong> <span class="iso">SA</span></td>
+            <td>Visit Saudi eVisa (ksavisa.sa / visitsaudi.com)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>visa.visitsaudi.com</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/saudi-arabia/visa/">Саудовская Аравия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Россия</strong> <span class="iso">RU</span></td>
+            <td>Russia Unified Electronic Visa (evisa.kdmid.ru)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.kdmid.ru</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/russia/visa/">Россия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Бермудские о-ва</strong> <span class="iso">BM</span></td>
+            <td>Bermuda Arrival Card</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>bermudaarrivalcard.com</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/entry-rules/">Бермудские о-ва: правила въезда</a></td>
+          </tr>
+          <tr>
+            <td><strong>Аруба</strong> <span class="iso">AW</span></td>
+            <td>Aruba Online ED-Card</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>edcardaruba.aw</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/entry-rules/">Аруба: правила въезда</a></td>
+          </tr>
+          <tr>
+            <td><strong>Кюрасао</strong> <span class="iso">CW</span></td>
+            <td>Curaçao Digital Immigration Card (DI-Card)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>dicardcuracao.com</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/entry-rules/">Кюрасао: правила въезда</a></td>
+          </tr>
+          <tr>
+            <td><strong>Барбадос</strong> <span class="iso">BB</span></td>
+            <td>Barbados Online Immigration &amp; Customs Form</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>travelform.gov.bb</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/barbados/visa/">Барбадос: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Кабо-Верде</strong> <span class="iso">CV</span></td>
+            <td>Cape Verde EASE Pre-Registration</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>ease.gov.cv</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/cape-verde/visa/">Кабо-Верде: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Грузия</strong> <span class="iso">GE</span></td>
+            <td>Georgia Official e-Visa Portal</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.gov.ge</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/georgia/visa/">Грузия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Иордания</strong> <span class="iso">JO</span></td>
+            <td>Jordan MOI e-Visa</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>eservices.moi.gov.jo</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/jordan/visa/">Иордания: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Кувейт</strong> <span class="iso">KW</span></td>
+            <td>Kuwait MOI e-Visa</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.moi.gov.kw</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/kuwait/visa/">Кувейт: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Соединенные Штаты</strong> <span class="iso">US</span></td>
+            <td>U.S. ESTA (Electronic System for Travel Authorization)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>esta.cbp.dhs.gov</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/united-states/visa/">Соединенные Штаты: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Канада</strong> <span class="iso">CA</span></td>
+            <td>Canada Electronic Travel Authorization (eTA)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>canada.ca</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/canada/visa/">Канада: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Великобритания</strong> <span class="iso">GB</span></td>
+            <td>UK Electronic Travel Authorisation (ETA)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>gov.uk</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/united-kingdom/visa/">Великобритания: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Австралия</strong> <span class="iso">AU</span></td>
+            <td>Australia ETA (601) / eVisitor (651) / Visitor (600)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>immi.homeaffairs.gov.au</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/australia/visa/">Австралия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Республика Корея</strong> <span class="iso">KR</span></td>
+            <td>Korea Electronic Travel Authorization (K-ETA)</td>
+            <td><span class="pill">Разрешение eTA</span></td>
+            <td><code>k-eta.go.kr</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/south-korea/visa/">Республика Корея: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Япония</strong> <span class="iso">JP</span></td>
+            <td>Japan eVISA System (MOFA)</td>
+            <td><span class="pill">Электронная виза</span></td>
+            <td><code>evisa.mofa.go.jp</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/japan/visa/">Япония: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Индия</strong> <span class="iso">IN</span></td>
+            <td>India e-Arrival Card (Bureau of Immigration)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>indianvisaonline.gov.in</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/india/visa/">Индия: виза и въезд</a></td>
+          </tr>
+          <tr>
+            <td><strong>Вьетнам</strong> <span class="iso">VN</span></td>
+            <td>Vietnam Pre-Arrival Information (Immigration Department)</td>
+            <td><span class="pill">Карта въезда</span></td>
+            <td><code>prearrival.immigration.gov.vn</code></td>
+            <td style="white-space:nowrap;"><a href="https://backpack.travel/ru/countries/vietnam/visa/">Вьетнам: виза и въезд</a></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer" style="margin-top:28px;">
+        <strong>Важный отказ от ответственности:</strong> eVisa Autofill Helper — независимый open-source помощник от <a href="https://backpack.travel/ru/" style="color:#92400e;font-weight:700;text-decoration:underline;">backpack.travel</a>, созданный только для сокращения рутинного ввода. Он не связан с государственными органами. Ответственность за проверку каждого поля и отправку визовой анкеты полностью несёте вы. Ознакомьтесь с <a href="https://backpack.travel/ru/privacy/" style="color:#92400e;font-weight:700;text-decoration:underline;">Политикой конфиденциальности</a>.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <div class="foot-brand">
+        <span>Сделано в</span>
+        <a href="https://backpack.travel/ru/" style="display:inline-flex;align-items:center;text-decoration:none;" aria-label="backpack.travel">
+          <img src="../assets/backpack-travel-logo.svg" alt="backpack.travel" height="22" />
+        </a>
+      </div>
+      <div class="foot-links">
+        <a href="https://backpack.travel/ru/">Главная</a>
+        <a href="https://backpack.travel/ru/visa-free/">Визы</a>
+        <a href="https://backpack.travel/ru/entry-rules/">Правила въезда</a>
+        <a href="https://backpack.travel/ru/countries/">Страны</a>
+        <a href="https://backpack.travel/ru/routes/">Маршруты</a>
+        <a href="https://backpack.travel/ru/privacy/">Конфиденциальность</a>
+        <a href="https://github.com/backpack-travel/evisa-autofill-helper">Репозиторий GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

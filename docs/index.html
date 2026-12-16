@@ -6,9 +6,18 @@
   <title>eVisa Autofill Helper by backpack.travel — Open-Source Visa &amp; Arrival Card Assistant</title>
   <meta name="description" content="Free open-source browser extension for Chrome, Edge, Opera, and Firefox by backpack.travel. Prefill official e-Visa and digital arrival card forms across 48 countries locally in your browser. Works for citizens of 190+ countries in 14 languages." />
   <link rel="canonical" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <link rel="alternate" hreflang="en" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <link rel="alternate" hreflang="ru" href="https://backpack-travel.github.io/evisa-autofill-helper/ru/" />
+  <link rel="alternate" hreflang="de" href="https://backpack-travel.github.io/evisa-autofill-helper/de/" />
+  <link rel="alternate" hreflang="es" href="https://backpack-travel.github.io/evisa-autofill-helper/es/" />
+  <link rel="alternate" hreflang="fr" href="https://backpack-travel.github.io/evisa-autofill-helper/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://backpack-travel.github.io/evisa-autofill-helper/pt/" />
+  <link rel="alternate" hreflang="it" href="https://backpack-travel.github.io/evisa-autofill-helper/it/" />
+  <link rel="alternate" hreflang="tr" href="https://backpack-travel.github.io/evisa-autofill-helper/tr/" />
+  <link rel="alternate" hreflang="x-default" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
   <link rel="icon" type="image/png" href="assets/store-icon-128x128.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="eVisa Autofill Helper by backpack.travel" />
+  <meta property="og:title" content="eVisa Autofill Helper by backpack.travel — Open-Source Visa &amp; Arrival Card Assistant" />
   <meta property="og:description" content="Open-source browser extension to prefill official e-Visa &amp; arrival cards across 48 countries locally in your browser. Built by backpack.travel." />
   <meta property="og:url" content="https://backpack-travel.github.io/evisa-autofill-helper/" />
   <meta property="og:image" content="https://backpack-travel.github.io/evisa-autofill-helper/assets/screenshot-1-autofill-1280x800.png" />
@@ -20,6 +29,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "eVisa Autofill Helper by backpack.travel",
+    "inLanguage": "en",
     "applicationCategory": "BrowserApplication",
     "operatingSystem": "Chrome, Edge, Opera, Firefox",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -27,7 +37,7 @@
     "author": {
       "@type": "Organization",
       "name": "backpack.travel",
-      "url": "https://backpack.travel/"
+      "url": "https://backpack.travel/en/"
     }
   }
   </script>
@@ -37,20 +47,29 @@
     h1, h2, h3, .h-font { font-family: 'Montserrat', 'Inter', sans-serif; letter-spacing: -0.02em; }
     a { color: #0284c7; text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
     header { background: #052539; border-bottom: 1px solid rgba(56,189,248,0.22); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
-    .nav-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; flex-wrap: wrap; }
+    .nav-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
     .nav-brand:hover { text-decoration: none; }
-    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 500; }
-    .nav-links a { color: #bae6fd; }
+    .nav-sep { width: 1px; height: 24px; background: rgba(186,230,253,0.24); }
+    .bp-header-logo { display: inline-flex; align-items: center; text-decoration: none; }
+    .bp-header-logo img { height: 20px; width: auto; display: block; }
+    .nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: #bae6fd; white-space: nowrap; }
     .nav-links a:hover { color: #fff; }
-    .hero { background: linear-gradient(135deg, #041c2c 0%, #082f49 52%, #0369a1 100%); color: #fff; padding: 64px 0 56px; }
+    .lang-bar { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,0.07); border: 1px solid rgba(186,230,253,0.2); border-radius: 8px; padding: 3px; }
+    .lang-pill { font-size: 11px; font-weight: 600; color: #bae6fd; padding: 3px 5px; border-radius: 5px; text-decoration: none; line-height: 1.2; }
+    .lang-pill:hover { background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; }
+    .lang-pill.active { background: #0088D2; color: #fff; }
+    .hero { background: linear-gradient(135deg, #041c2c 0%, #082f49 52%, #0369a1 100%); color: #fff; padding: 60px 0 54px; }
     .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
-    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .nav-sep { display: none; } }
     .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; background: rgba(56,189,248,0.16); border: 1px solid rgba(125,211,252,0.4); font-size: 13px; font-weight: 600; color: #e0f2fe; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 16px; }
-    .hero p { font-size: 16.5px; color: #dbeafe; margin: 0 0 22px; }
+    .hero h1 { font-size: clamp(27px, 3.8vw, 40px); line-height: 1.15; margin: 0 0 16px; }
+    .hero p { font-size: 16px; color: #dbeafe; margin: 0 0 22px; }
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: transform .12s, background .12s; }
     .btn:hover { text-decoration: none; transform: translateY(-1px); }
@@ -59,12 +78,12 @@
     .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
     .btn-ghost:hover { background: rgba(255,255,255,0.18); }
     .hero-img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2); display: block; }
-    section { padding: 54px 0; }
-    .section-title { font-size: 28px; color: #052539; margin: 0 0 10px; }
-    .section-sub { color: #475569; margin: 0 0 28px; font-size: 15.5px; max-width: 720px; }
+    section { padding: 52px 0; }
+    .section-title { font-size: 27px; color: #052539; margin: 0 0 10px; }
+    .section-sub { color: #475569; margin: 0 0 26px; font-size: 15.5px; max-width: 760px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(8,47,73,0.04); }
-    .card h3 { margin: 0 0 8px; font-size: 16.5px; color: #082f49; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: #082f49; }
     .card p { margin: 0; font-size: 14px; color: #475569; }
     .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
     .shots img { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 28px rgba(8,47,73,0.1); display: block; }
@@ -75,15 +94,18 @@
     .res-card span { font-size: 13.5px; color: #475569; }
     .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #f1f5f9; }
+    td:first-child { white-space: nowrap; }
     th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
     .iso { display: inline-block; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 1px 6px; border-radius: 5px; margin-left: 4px; }
-    .pill { display: inline-block; font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 9px; border-radius: 99px; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
     code { font-size: 12.5px; color: #0f172a; background: #f1f5f9; padding: 2px 6px; border-radius: 5px; }
     .disclaimer { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px 20px; color: #78350f; font-size: 14px; }
     footer { background: #052539; color: #cbd5e1; padding: 18px 0; font-size: 13px; }
-    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .foot-brand { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .foot-brand img { height: 22px; width: auto; display: block; }
+    .foot-links { display: flex; gap: 15px; flex-wrap: wrap; }
     .foot-links a { color: #bae6fd; }
     .foot-links a:hover { color: #fff; }
   </style>
@@ -91,21 +113,29 @@
 <body>
   <header>
     <div class="container nav">
-      <a class="nav-brand" href="https://backpack.travel/">
-        <img src="assets/store-icon-128x128.png" alt="eVisa Autofill Helper" width="36" height="36" style="border-radius:8px;" />
-        <div>
-          <div class="h-font" style="font-weight:700;font-size:17px;line-height:1.1;">eVisa <span style="color:#38bdf8;">Autofill Helper</span></div>
-          <div style="font-size:11.5px;color:#94a3b8;">Open-source tool by <strong style="color:#fff;">backpack.travel</strong></div>
-        </div>
-      </a>
-      <nav class="nav-links" aria-label="backpack.travel resources">
-        <a href="https://backpack.travel/">backpack.travel</a>
-        <a href="https://backpack.travel/en/visa-free/">Visa-Free &amp; e-Visa</a>
-        <a href="https://backpack.travel/en/entry-rules/">Entry Rules</a>
-        <a href="https://backpack.travel/en/countries/">Countries</a>
-        <a href="https://backpack.travel/en/routes/">Routes</a>
-        <a href="https://github.com/backpack-travel/evisa-autofill-helper">GitHub</a>
-      </nav>
+      <div class="nav-left">
+        <a class="nav-brand" href="https://backpack-travel.github.io/evisa-autofill-helper/">
+          <img src="assets/store-icon-128x128.png" alt="eVisa Autofill Helper" width="34" height="34" style="border-radius:8px;" />
+          <div>
+            <div class="h-font" style="font-weight:700;font-size:16px;line-height:1.1;">eVisa <span style="color:#38bdf8;">Autofill Helper</span></div>
+            <div style="font-size:11px;color:#94a3b8;">Open-source tool by backpack.travel</div>
+          </div>
+        </a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a class="bp-header-logo" href="https://backpack.travel/en/" aria-label="backpack.travel">
+          <img src="assets/backpack-travel-logo.svg" alt="backpack.travel" height="22" />
+        </a>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="backpack.travel resources">
+          <a href="https://backpack.travel/en/visa-free/">Visa-Free & e-Visa</a>
+          <a href="https://backpack.travel/en/entry-rules/">Entry Rules</a>
+          <a href="https://backpack.travel/en/countries/">Countries</a>
+          <a href="https://backpack.travel/en/routes/">Routes</a>
+          <a href="https://github.com/backpack-travel/evisa-autofill-helper">GitHub</a>
+        </nav>
+        <div class="lang-bar" aria-label="Language switcher"><a class="lang-pill active" href="./" hreflang="en" title="English">EN</a><a class="lang-pill" href="ru/" hreflang="ru" title="Русский">RU</a><a class="lang-pill" href="de/" hreflang="de" title="Deutsch">DE</a><a class="lang-pill" href="es/" hreflang="es" title="Español">ES</a><a class="lang-pill" href="fr/" hreflang="fr" title="Français">FR</a><a class="lang-pill" href="pt/" hreflang="pt" title="Português">PT</a><a class="lang-pill" href="it/" hreflang="it" title="Italiano">IT</a><a class="lang-pill" href="tr/" hreflang="tr" title="Türkçe">TR</a></div>
+      </div>
     </div>
   </header>
 
@@ -114,14 +144,14 @@
       <div>
         <div class="badge">For citizens of all 190+ countries &bull; 14 languages &bull; Open Source (MIT)</div>
         <h1>Fill official e-Visa &amp; arrival cards locally in seconds</h1>
-        <p>Scan your passport right inside Chrome, Edge, Opera, or Firefox, drop your flight or hotel PDF, and prefill multi-step government visa forms across <strong>48 verified official portals</strong> — built by <a href="https://backpack.travel/" style="color:#38bdf8;font-weight:600;">backpack.travel</a>.</p>
+        <p>Scan your passport right inside Chrome, Edge, Opera, or Firefox, drop your flight or hotel PDF, and prefill multi-step government visa forms across <strong>48 verified official portals</strong> — built by <a href="https://backpack.travel/en/" style="color:#38bdf8;font-weight:600;">backpack.travel</a>.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/backpack-travel/evisa-autofill-helper">View Source on GitHub</a>
           <a class="btn btn-ghost" href="https://backpack.travel/en/visa-free/">Check Visa Rules on backpack.travel</a>
         </div>
       </div>
       <div>
-        <img class="hero-img" src="assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper filling an official e-Visa form" />
+        <img class="hero-img" src="assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper by backpack.travel — Open-Source Visa &amp; Arrival Card Assistant" />
       </div>
     </div>
   </section>
@@ -156,7 +186,7 @@
       <h2 class="section-title">Preview</h2>
       <p class="section-sub">Works seamlessly across Chrome, Microsoft Edge, Opera, and Firefox.</p>
       <div class="shots">
-        <img src="assets/screenshot-1-autofill-1280x800.png" alt="In-page floating eVisa autofill assistant" loading="lazy" />
+        <img src="assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper" loading="lazy" />
         <img src="assets/screenshot-2-sidepanel-1280x800.png" alt="Side panel 3-step passport and PDF upload" loading="lazy" />
         <img src="assets/screenshot-3-safety-1280x800.png" alt="Safety guardrails for Yes/No visa questions" loading="lazy" />
       </div>
@@ -180,9 +210,9 @@
           <strong>Country Travel Guides</strong>
           <span>Cities, attractions, budgets, and practical tips for travelers across 190+ countries.</span>
         </a>
-        <a class="res-card" href="https://backpack.travel/ru/visa-free/">
-          <strong>Визы и правила въезда (RU)</strong>
-          <span>Безвизовые страны, электронные визы и карты въезда на русском языке на backpack.travel.</span>
+        <a class="res-card" href="https://backpack.travel/en/routes/">
+          <strong>Travel Routes &amp; Itineraries</strong>
+          <span>Ready-to-use multi-day itineraries and trip ideas curated on backpack.travel.</span>
         </a>
       </div>
     </div>
@@ -234,7 +264,7 @@
           </tr>
           <tr>
             <td><strong>Cuba</strong> <span class="iso">CU</span></td>
-            <td>D&#39;Viajeros</td>
+            <td>D&#39;Viajeros (обязательная анкета въезда)</td>
             <td><span class="pill">Digital Arrival Card</span></td>
             <td><code>dviajeros.mitrans.gob.cu</code></td>
             <td style="white-space:nowrap;"><a href="https://backpack.travel/en/countries/cuba/visa/">Cuba visa rules</a></td>
@@ -289,7 +319,7 @@
             <td style="white-space:nowrap;"><a href="https://backpack.travel/en/countries/indonesia/visa/">Indonesia visa rules</a></td>
           </tr>
           <tr>
-            <td><strong>Indonesia / Bali</strong> <span class="iso">ID</span></td>
+            <td><strong>Indonesia</strong> <span class="iso">ID</span></td>
             <td>Indonesia e-VOA (Imigrasi)</td>
             <td><span class="pill">Online Form</span></td>
             <td><code>evisa.imigrasi.go.id</code></td>
@@ -324,7 +354,7 @@
             <td style="white-space:nowrap;"><a href="https://backpack.travel/en/countries/mauritius/visa/">Mauritius visa rules</a></td>
           </tr>
           <tr>
-            <td><strong>Tanzania / Zanzibar</strong> <span class="iso">TZ</span></td>
+            <td><strong>Tanzania</strong> <span class="iso">TZ</span></td>
             <td>Tanzania Immigration e-Visa</td>
             <td><span class="pill">Tourist e-Visa</span></td>
             <td><code>visa.immigration.go.tz</code></td>
@@ -422,7 +452,7 @@
             <td style="white-space:nowrap;"><a href="https://backpack.travel/en/countries/saudi-arabia/visa/">Saudi Arabia visa rules</a></td>
           </tr>
           <tr>
-            <td><strong>Russia (Unified e-Visa)</strong> <span class="iso">RU</span></td>
+            <td><strong>Russia</strong> <span class="iso">RU</span></td>
             <td>Russia Unified Electronic Visa (evisa.kdmid.ru)</td>
             <td><span class="pill">Tourist e-Visa</span></td>
             <td><code>evisa.kdmid.ru</code></td>
@@ -513,7 +543,7 @@
             <td style="white-space:nowrap;"><a href="https://backpack.travel/en/countries/australia/visa/">Australia visa rules</a></td>
           </tr>
           <tr>
-            <td><strong>South Korea (K-ETA)</strong> <span class="iso">KR</span></td>
+            <td><strong>South Korea</strong> <span class="iso">KR</span></td>
             <td>Korea Electronic Travel Authorization (K-ETA)</td>
             <td><span class="pill">eTA / Travel Authorization</span></td>
             <td><code>k-eta.go.kr</code></td>
@@ -545,21 +575,21 @@
       </div>
 
       <div class="disclaimer" style="margin-top:28px;">
-        <strong>Important Disclaimer:</strong> eVisa Autofill Helper is an independent open-source convenience tool by <a href="https://backpack.travel/" style="color:#92400e;font-weight:700;text-decoration:underline;">backpack.travel</a> designed solely to reduce routine typing. It is not affiliated with any government authority. You are solely responsible for checking every filled field and submitting your visa or arrival card application. Read our <a href="https://backpack.travel/en/privacy/" style="color:#92400e;font-weight:700;text-decoration:underline;">Privacy Policy</a>.
+        <strong>Important Disclaimer:</strong> eVisa Autofill Helper is an independent open-source convenience tool by <a href="https://backpack.travel/en/" style="color:#92400e;font-weight:700;text-decoration:underline;">backpack.travel</a> designed solely to reduce routine typing. It is not affiliated with any government authority. You are solely responsible for checking every filled field and submitting your visa or arrival card application. Read our <a href="https://backpack.travel/en/privacy/" style="color:#92400e;font-weight:700;text-decoration:underline;">Privacy Policy</a>.
       </div>
     </div>
   </section>
 
   <footer>
     <div class="container foot-row">
-      <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;">
+      <div class="foot-brand">
         <span>Built by</span>
-        <a href="https://backpack.travel/" style="display:inline-flex;align-items:center;text-decoration:none;">
-          <img src="assets/backpack-travel-wordmark-light.png" alt="backpack.travel" height="17" style="display:block;width:auto;" />
+        <a href="https://backpack.travel/en/" style="display:inline-flex;align-items:center;text-decoration:none;" aria-label="backpack.travel">
+          <img src="assets/backpack-travel-logo.svg" alt="backpack.travel" height="22" />
         </a>
       </div>
       <div class="foot-links">
-        <a href="https://backpack.travel/">Home</a>
+        <a href="https://backpack.travel/en/">Home</a>
         <a href="https://backpack.travel/en/visa-free/">Visas</a>
         <a href="https://backpack.travel/en/entry-rules/">Entry Rules</a>
         <a href="https://backpack.travel/en/countries/">Countries</a>
