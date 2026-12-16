@@ -39,56 +39,56 @@ Outputs ready-to-upload packages in `dist/`:
 
 ## Supported Official Government Portals (48)
 
-| Country | Portal | Type | Official Domain |
-|---|---|---|---|
-| China (CN) | China Foreigner Arrival Card (NIA) | Digital Arrival Card | `s.nia.gov.cn` |
-| Thailand (TH) | Thailand Digital Arrival Card (TDAC) | Digital Arrival Card | `tdac.immigration.go.th` |
-| Singapore (SG) | SG Arrival Card (SGAC) | Digital Arrival Card | `eservices.ica.gov.sg` |
-| Sri Lanka (LK) | Sri Lanka Electronic Travel Authorization (ETA) | Tourist e-Visa | `eta.gov.lk` |
-| Cuba (CU) | D'Viajeros | Digital Arrival Card | `dviajeros.mitrans.gob.cu` |
-| Cambodia (KH) | Cambodia e-Arrival (CeA) | Digital Arrival Card | `arrival.gov.kh` |
-| India (IN) | Indian e-Visa (e-Tourist) | Tourist e-Visa | `indianvisaonline.gov.in` |
-| Kenya (KE) | Kenya Electronic Travel Authorization (eTA) | eTA / Travel Authorization | `etakenya.go.ke` |
-| Taiwan (TW) | TWAC Taiwan Arrival Card | Digital Arrival Card | `twac.immigration.gov.tw` |
-| Vietnam (VN) | Vietnam National Electronic Visa System | Tourist e-Visa | `evisa.gov.vn` |
-| Malaysia (MY) | Malaysia Digital Arrival Card (MDAC) | Digital Arrival Card | `imigresen-online.imi.gov.my` |
-| Indonesia (ID) | All Indonesia Digital Arrival Card | Digital Arrival Card | `allindonesia.imigrasi.go.id` |
-| Indonesia / Bali (ID) | Indonesia e-VOA (Imigrasi) | Online Form | `evisa.imigrasi.go.id` |
-| Cambodia (KH) | Cambodia e-Visa (Tourist T-Class) | Tourist e-Visa | `evisa.gov.kh` |
-| Egypt (EG) | Egypt e-Visa Portal | Tourist e-Visa | `visa2egypt.gov.eg` |
-| Oman (OM) | Oman Royal Police e-Visa (ROP) | Tourist e-Visa | `evisa.rop.gov.om` |
-| Mauritius (MU) | Mauritius All-in-One Travel Digital Form | Digital Arrival Card | `safemauritius.govmu.org` |
-| Tanzania / Zanzibar (TZ) | Tanzania Immigration e-Visa | Tourist e-Visa | `visa.immigration.go.tz` |
-| Nepal (NP) | Nepal Online Tourist Visa (Pre-Arrival) | Tourist e-Visa | `nepaliport.immigration.gov.np` |
-| Jamaica (JM) | Jamaica Electronic C5 Immigration/Customs Form | Digital Arrival Card | `enterjamaica.gov.jm` |
-| Colombia (CO) | Colombia Check-Mig | Digital Arrival Card | `apps.migracioncolombia.gov.co` |
-| Dominican Republic (DO) | Dominican Republic E-Ticket | Digital Arrival Card | `eticket.migracion.gob.do` |
-| Philippines (PH) | Philippines eTravel (eGovPH) | Digital Arrival Card | `etravel.gov.ph` |
-| South Korea (KR) | Korea Electronic Arrival Card (e-Arrival) | Digital Arrival Card | `e-arrivalcard.go.kr` |
-| New Zealand (NZ) | New Zealand Traveller Declaration (NZTD) | Digital Arrival Card | `travellerdeclaration.govt.nz` |
-| Azerbaijan (AZ) | Azerbaijan ASAN Visa | Tourist e-Visa | `evisa.gov.az` |
-| Mexico (MX) | Mexico Electronic Authorization (SAE — INM) | eTA / Travel Authorization | `inm.gob.mx` |
-| Laos (LA) | Lao Official eVisa | Tourist e-Visa | `laoevisa.gov.la` |
-| Uzbekistan (UZ) | Uzbekistan Official e-Visa Portal | Tourist e-Visa | `e-visa.gov.uz` |
-| Seychelles (SC) | Seychelles Electronic Border System (SEBS) | eTA / Travel Authorization | `seychelles.govtas.com` |
-| Saudi Arabia (SA) | Visit Saudi eVisa (ksavisa.sa / visitsaudi.com) | Tourist e-Visa | `visa.visitsaudi.com` |
-| Russia (Unified e-Visa) (RU) | Russia Unified Electronic Visa (evisa.kdmid.ru) | Tourist e-Visa | `evisa.kdmid.ru` |
-| Bermuda (BM) | Bermuda Arrival Card | Digital Arrival Card | `bermudaarrivalcard.com` |
-| Aruba (AW) | Aruba Online ED-Card | Digital Arrival Card | `edcardaruba.aw` |
-| Curaçao (CW) | Curaçao Digital Immigration Card (DI-Card) | Digital Arrival Card | `dicardcuracao.com` |
-| Barbados (BB) | Barbados Online Immigration & Customs Form | Digital Arrival Card | `travelform.gov.bb` |
-| Cape Verde (CV) | Cape Verde EASE Pre-Registration | eTA / Travel Authorization | `ease.gov.cv` |
-| Georgia (GE) | Georgia Official e-Visa Portal | Tourist e-Visa | `evisa.gov.ge` |
-| Jordan (JO) | Jordan MOI e-Visa | Tourist e-Visa | `eservices.moi.gov.jo` |
-| Kuwait (KW) | Kuwait MOI e-Visa | Tourist e-Visa | `evisa.moi.gov.kw` |
-| United States (US) | U.S. ESTA (Electronic System for Travel Authorization) | eTA / Travel Authorization | `esta.cbp.dhs.gov` |
-| Canada (CA) | Canada Electronic Travel Authorization (eTA) | eTA / Travel Authorization | `canada.ca` |
-| United Kingdom (GB) | UK Electronic Travel Authorisation (ETA) | eTA / Travel Authorization | `gov.uk` |
-| Australia (AU) | Australia ETA (601) / eVisitor (651) / Visitor (600) | eTA / Travel Authorization | `immi.homeaffairs.gov.au` |
-| South Korea (K-ETA) (KR) | Korea Electronic Travel Authorization (K-ETA) | eTA / Travel Authorization | `k-eta.go.kr` |
-| Japan (JP) | Japan eVISA System (MOFA) | Tourist e-Visa | `evisa.mofa.go.jp` |
-| India (IN) | India e-Arrival Card (Bureau of Immigration) | Digital Arrival Card | `indianvisaonline.gov.in` |
-| Vietnam (VN) | Vietnam Pre-Arrival Information (Immigration Department) | Digital Arrival Card | `prearrival.immigration.gov.vn` |
+| Country | Portal | Type | Official Domain | Visa Guide |
+|---|---|---|---|---|
+| China (CN) | China Foreigner Arrival Card (NIA) | Digital Arrival Card | `s.nia.gov.cn` | [China visa rules](https://backpack.travel/en/countries/china/visa/) |
+| Thailand (TH) | Thailand Digital Arrival Card (TDAC) | Digital Arrival Card | `tdac.immigration.go.th` | [Thailand visa rules](https://backpack.travel/en/countries/thailand/visa/) |
+| Singapore (SG) | SG Arrival Card (SGAC) | Digital Arrival Card | `eservices.ica.gov.sg` | [Singapore visa rules](https://backpack.travel/en/countries/singapore/visa/) |
+| Sri Lanka (LK) | Sri Lanka Electronic Travel Authorization (ETA) | Tourist e-Visa | `eta.gov.lk` | [Sri Lanka visa rules](https://backpack.travel/en/countries/sri-lanka/visa/) |
+| Cuba (CU) | D'Viajeros | Digital Arrival Card | `dviajeros.mitrans.gob.cu` | [Cuba visa rules](https://backpack.travel/en/countries/cuba/visa/) |
+| Cambodia (KH) | Cambodia e-Arrival (CeA) | Digital Arrival Card | `arrival.gov.kh` | [Cambodia visa rules](https://backpack.travel/en/countries/cambodia/visa/) |
+| India (IN) | Indian e-Visa (e-Tourist) | Tourist e-Visa | `indianvisaonline.gov.in` | [India visa rules](https://backpack.travel/en/countries/india/visa/) |
+| Kenya (KE) | Kenya Electronic Travel Authorization (eTA) | eTA / Travel Authorization | `etakenya.go.ke` | [Kenya visa rules](https://backpack.travel/en/countries/kenya/visa/) |
+| Taiwan (TW) | TWAC Taiwan Arrival Card | Digital Arrival Card | `twac.immigration.gov.tw` | [Taiwan entry rules](https://backpack.travel/en/entry-rules/) |
+| Vietnam (VN) | Vietnam National Electronic Visa System | Tourist e-Visa | `evisa.gov.vn` | [Vietnam visa rules](https://backpack.travel/en/countries/vietnam/visa/) |
+| Malaysia (MY) | Malaysia Digital Arrival Card (MDAC) | Digital Arrival Card | `imigresen-online.imi.gov.my` | [Malaysia visa rules](https://backpack.travel/en/countries/malaysia/visa/) |
+| Indonesia (ID) | All Indonesia Digital Arrival Card | Digital Arrival Card | `allindonesia.imigrasi.go.id` | [Indonesia visa rules](https://backpack.travel/en/countries/indonesia/visa/) |
+| Indonesia / Bali (ID) | Indonesia e-VOA (Imigrasi) | Online Form | `evisa.imigrasi.go.id` | [Indonesia visa rules](https://backpack.travel/en/countries/indonesia/visa/) |
+| Cambodia (KH) | Cambodia e-Visa (Tourist T-Class) | Tourist e-Visa | `evisa.gov.kh` | [Cambodia visa rules](https://backpack.travel/en/countries/cambodia/visa/) |
+| Egypt (EG) | Egypt e-Visa Portal | Tourist e-Visa | `visa2egypt.gov.eg` | [Egypt visa rules](https://backpack.travel/en/countries/egypt/visa/) |
+| Oman (OM) | Oman Royal Police e-Visa (ROP) | Tourist e-Visa | `evisa.rop.gov.om` | [Oman visa rules](https://backpack.travel/en/countries/oman/visa/) |
+| Mauritius (MU) | Mauritius All-in-One Travel Digital Form | Digital Arrival Card | `safemauritius.govmu.org` | [Mauritius visa rules](https://backpack.travel/en/countries/mauritius/visa/) |
+| Tanzania / Zanzibar (TZ) | Tanzania Immigration e-Visa | Tourist e-Visa | `visa.immigration.go.tz` | [Tanzania visa rules](https://backpack.travel/en/countries/tanzania/visa/) |
+| Nepal (NP) | Nepal Online Tourist Visa (Pre-Arrival) | Tourist e-Visa | `nepaliport.immigration.gov.np` | [Nepal visa rules](https://backpack.travel/en/countries/nepal/visa/) |
+| Jamaica (JM) | Jamaica Electronic C5 Immigration/Customs Form | Digital Arrival Card | `enterjamaica.gov.jm` | [Jamaica visa rules](https://backpack.travel/en/countries/jamaica/visa/) |
+| Colombia (CO) | Colombia Check-Mig | Digital Arrival Card | `apps.migracioncolombia.gov.co` | [Colombia visa rules](https://backpack.travel/en/countries/colombia/visa/) |
+| Dominican Republic (DO) | Dominican Republic E-Ticket | Digital Arrival Card | `eticket.migracion.gob.do` | [Dominican Republic visa rules](https://backpack.travel/en/countries/dominican-republic/visa/) |
+| Philippines (PH) | Philippines eTravel (eGovPH) | Digital Arrival Card | `etravel.gov.ph` | [Philippines visa rules](https://backpack.travel/en/countries/philippines/visa/) |
+| South Korea (KR) | Korea Electronic Arrival Card (e-Arrival) | Digital Arrival Card | `e-arrivalcard.go.kr` | [South Korea visa rules](https://backpack.travel/en/countries/south-korea/visa/) |
+| New Zealand (NZ) | New Zealand Traveller Declaration (NZTD) | Digital Arrival Card | `travellerdeclaration.govt.nz` | [New Zealand visa rules](https://backpack.travel/en/countries/new-zealand/visa/) |
+| Azerbaijan (AZ) | Azerbaijan ASAN Visa | Tourist e-Visa | `evisa.gov.az` | [Azerbaijan visa rules](https://backpack.travel/en/countries/azerbaijan/visa/) |
+| Mexico (MX) | Mexico Electronic Authorization (SAE — INM) | eTA / Travel Authorization | `inm.gob.mx` | [Mexico visa rules](https://backpack.travel/en/countries/mexico/visa/) |
+| Laos (LA) | Lao Official eVisa | Tourist e-Visa | `laoevisa.gov.la` | [Laos visa rules](https://backpack.travel/en/countries/laos/visa/) |
+| Uzbekistan (UZ) | Uzbekistan Official e-Visa Portal | Tourist e-Visa | `e-visa.gov.uz` | [Uzbekistan visa rules](https://backpack.travel/en/countries/uzbekistan/visa/) |
+| Seychelles (SC) | Seychelles Electronic Border System (SEBS) | eTA / Travel Authorization | `seychelles.govtas.com` | [Seychelles visa rules](https://backpack.travel/en/countries/seychelles/visa/) |
+| Saudi Arabia (SA) | Visit Saudi eVisa (ksavisa.sa / visitsaudi.com) | Tourist e-Visa | `visa.visitsaudi.com` | [Saudi Arabia visa rules](https://backpack.travel/en/countries/saudi-arabia/visa/) |
+| Russia (Unified e-Visa) (RU) | Russia Unified Electronic Visa (evisa.kdmid.ru) | Tourist e-Visa | `evisa.kdmid.ru` | [Russia visa rules](https://backpack.travel/en/countries/russia/visa/) |
+| Bermuda (BM) | Bermuda Arrival Card | Digital Arrival Card | `bermudaarrivalcard.com` | [Bermuda entry rules](https://backpack.travel/en/entry-rules/) |
+| Aruba (AW) | Aruba Online ED-Card | Digital Arrival Card | `edcardaruba.aw` | [Aruba entry rules](https://backpack.travel/en/entry-rules/) |
+| Curaçao (CW) | Curaçao Digital Immigration Card (DI-Card) | Digital Arrival Card | `dicardcuracao.com` | [Curaçao entry rules](https://backpack.travel/en/entry-rules/) |
+| Barbados (BB) | Barbados Online Immigration & Customs Form | Digital Arrival Card | `travelform.gov.bb` | [Barbados visa rules](https://backpack.travel/en/countries/barbados/visa/) |
+| Cape Verde (CV) | Cape Verde EASE Pre-Registration | eTA / Travel Authorization | `ease.gov.cv` | [Cape Verde visa rules](https://backpack.travel/en/countries/cape-verde/visa/) |
+| Georgia (GE) | Georgia Official e-Visa Portal | Tourist e-Visa | `evisa.gov.ge` | [Georgia visa rules](https://backpack.travel/en/countries/georgia/visa/) |
+| Jordan (JO) | Jordan MOI e-Visa | Tourist e-Visa | `eservices.moi.gov.jo` | [Jordan visa rules](https://backpack.travel/en/countries/jordan/visa/) |
+| Kuwait (KW) | Kuwait MOI e-Visa | Tourist e-Visa | `evisa.moi.gov.kw` | [Kuwait visa rules](https://backpack.travel/en/countries/kuwait/visa/) |
+| United States (US) | U.S. ESTA (Electronic System for Travel Authorization) | eTA / Travel Authorization | `esta.cbp.dhs.gov` | [United States visa rules](https://backpack.travel/en/countries/united-states/visa/) |
+| Canada (CA) | Canada Electronic Travel Authorization (eTA) | eTA / Travel Authorization | `canada.ca` | [Canada visa rules](https://backpack.travel/en/countries/canada/visa/) |
+| United Kingdom (GB) | UK Electronic Travel Authorisation (ETA) | eTA / Travel Authorization | `gov.uk` | [United Kingdom visa rules](https://backpack.travel/en/countries/united-kingdom/visa/) |
+| Australia (AU) | Australia ETA (601) / eVisitor (651) / Visitor (600) | eTA / Travel Authorization | `immi.homeaffairs.gov.au` | [Australia visa rules](https://backpack.travel/en/countries/australia/visa/) |
+| South Korea (K-ETA) (KR) | Korea Electronic Travel Authorization (K-ETA) | eTA / Travel Authorization | `k-eta.go.kr` | [South Korea visa rules](https://backpack.travel/en/countries/south-korea/visa/) |
+| Japan (JP) | Japan eVISA System (MOFA) | Tourist e-Visa | `evisa.mofa.go.jp` | [Japan visa rules](https://backpack.travel/en/countries/japan/visa/) |
+| India (IN) | India e-Arrival Card (Bureau of Immigration) | Digital Arrival Card | `indianvisaonline.gov.in` | [India visa rules](https://backpack.travel/en/countries/india/visa/) |
+| Vietnam (VN) | Vietnam Pre-Arrival Information (Immigration Department) | Digital Arrival Card | `prearrival.immigration.gov.vn` | [Vietnam visa rules](https://backpack.travel/en/countries/vietnam/visa/) |
 
 ## Disclaimer
 
