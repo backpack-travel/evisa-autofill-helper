@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "eVisa Autofill Helper von backpack.travel"
+  },
+  "extDesc": {
+    "message": "Helfer zum Vorausfüllen von e-Visa- & Einreiseformularen direkt im Browser. Bitte prüfe alle Angaben selbst vor dem Absenden."
+  },
+  "actionTitle": {
+    "message": "eVisa Autofill Helper von backpack.travel"
+  }
+}

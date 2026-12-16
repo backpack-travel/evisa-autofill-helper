@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "eVisa Autofill Helper — backpack.travel"
+  },
+  "extDesc": {
+    "message": "ブラウザ内でパスポートを読み取り、e-Visaや入国カードの入力を補助します。送信前に必ず全項目をご自身でご確認ください。"
+  },
+  "actionTitle": {
+    "message": "eVisa Autofill Helper — backpack.travel"
+  }
+}

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>eVisa Autofill Helper от backpack.travel</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="brand-header">
+      <div class="brand-link" title="eVisa Autofill Helper от backpack.travel">
+        <img class="brand-logo-img" src="icons/logo-evisa.svg" alt="eVisa Autofill Helper" style="height:34px;width:auto;" />
+      </div>
+      <button id="btnClearSession" type="button" class="head-clear-btn" data-i18n="clearBtn" title="Очистить все введённые данные">
+        Очистить
+      </button>
+    </header>
+
+    <main class="main-wrap">
+      <!-- STEP 1: Passport -->
+      <section class="card">
+        <div class="card-title">
+          <span class="card-title-left">
+            <span class="step-dot" id="step1Dot">1</span>
+            <span data-i18n="step1Title">Паспорт</span>
+          </span>
+          <span id="ocrEngineBadge" class="badge hidden"></span>
+        </div>
+
+        <div id="paxBar" class="pax-bar hidden"></div>
+
+        <!-- Ready Passport Summary Card (shown immediately after passport is scanned or filled!) -->
+        <div id="passportReadyCard" class="passport-ready hidden">
+          <div class="passport-ready-top">
+            <img id="paxNatFlag" class="flag-img-lg" src="flags/_globe.svg" alt="" />
+            <div style="min-width:0;flex:1;">
+              <div id="paxReadyName" class="passport-ready-name"></div>
+              <div id="paxReadyMeta" class="passport-ready-meta"></div>
+            </div>
+            <span class="ready-check" data-i18n="ovFilled">Готово</span>
+          </div>
+          <div class="passport-ready-actions">
+            <button id="btnTogglePaxEdit" type="button" class="mini-btn" data-i18n="ovEdit">Изменить поля</button>
+            <button id="btnReplacePassport" type="button" class="mini-btn" data-i18n="ovUpload">Загрузить другой</button>
+            <button id="btnRotate" type="button" class="mini-btn hidden">90°</button>
+          </div>
+        </div>
+
+        <!-- Dropzone (shown when passport is not yet loaded, or when user clicks "Загрузить другой") -->
+        <div id="passportDropWrap">
+          <label id="dropzone" class="dropzone" for="passportFile">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" style="margin-bottom: 4px;">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <circle cx="9" cy="10" r="2" />
+              <path d="M15 8h2M15 12h2M7 16h10" />
+            </svg><br />
+            <strong data-i18n="uploadPassportTitle">Загрузи фото или скан паспорта</strong><br />
+            <span class="muted" data-i18n="uploadPassportSub">Выбери файл, перетащи сюда или нажми Ctrl+V</span>
+            <input id="passportFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div class="muted" style="text-align:center;" data-i18n="privacyLine">
+            Фото не отправляется в интернет и стирается после закрытия браузера.
+          </div>
+        </div>
+
+        <div id="ocrProgressBox" class="hidden">
+          <div id="ocrStatusText" class="muted" style="margin-top: 6px">Читаем паспорт...</div>
+          <div class="progress-wrap"><div id="ocrProgressBar" class="progress-bar"></div></div>
+        </div>
+
+        <!-- Editable passport fields (collapsed by default once scanned, openable anytime via "Изменить поля" or manual entry) -->
+        <div id="passportFieldsWrap" class="hidden" style="margin-top: 10px; padding-top: 9px; border-top: 1px solid #f1f5f9;">
+          <div class="grid-2">
+            <div class="field"><label>Фамилия (латиницей)</label><input data-key="surname" placeholder="IVANOV" /></div>
+            <div class="field"><label>Имя (латиницей)</label><input data-key="givenNames" placeholder="IVAN" /></div>
+            <div class="field"><label>Номер паспорта</label><input data-key="passportNumber" placeholder="761234567" /></div>
+            <div class="field"><label>Гражданство</label><input data-key="nationality" placeholder="RUS" /></div>
+            <div class="field"><label>Страна выдачи</label><input data-key="issuingCountry" placeholder="RUS" /></div>
+            <div class="field">
+              <label>Пол</label>
+              <select data-key="sex">
+                <option value="">--</option>
+                <option value="M">Мужской (M)</option>
+                <option value="F">Женский (F)</option>
+              </select>
+            </div>
+            <div class="field"><label>Дата рождения</label><input type="date" data-key="birthDate" /></div>
+            <div class="field"><label>Действителен до</label><input type="date" data-key="expiryDate" /></div>
+          </div>
+        </div>
+
+        <div id="alignedCardWrap" class="hidden" style="margin-top: 8px">
+          <div id="alignedCardLabel" class="muted" style="color: #065f46; font-weight: 600">Выровненный скан паспорта:</div>
+          <div class="preview-box"><canvas id="alignedCardCanvas"></canvas></div>
+        </div>
+
+        <div id="mrzPreviewWrap" class="hidden">
+          <details style="margin-top: 6px;">
+            <summary>Проверка распознавания</summary>
+            <div class="preview-box"><canvas id="mrzCropCanvas"></canvas></div>
+            <div id="mrzChecks" class="checks-row"></div>
+            <pre id="mrzRawOut"></pre>
+          </details>
+        </div>
+
+        <div style="margin-top: 6px; text-align: right;">
+          <button id="btnManualPassport" type="button" class="text-link-btn" data-i18n="manualPassportLink">Ввести паспорт вручную</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Trip & Contacts -->
+      <section class="card">
+        <div class="card-title">
+          <span class="card-title-left">
+            <span class="step-dot" id="step2Dot">2</span>
+            <span data-i18n="step2Title">Контакты и поездка</span>
+          </span>
+          <span id="tripReadyBadge" class="badge hidden" data-i18n="ovFilled">Заполнено</span>
+        </div>
+
+        <label id="bookingDropzone" class="dropzone compact" for="bookingFileInput">
+          <strong data-i18n="uploadTicketStrong">Загрузить PDF билета или отеля</strong>
+          <span class="muted" data-i18n="uploadTicketSub"> — даты, рейс и адрес подставятся сами</span>
+          <input id="bookingFileInput" type="file" accept=".pdf,application/pdf,image/*" class="hidden" />
+        </label>
+
+        <div class="grid-2" style="margin-top: 6px;">
+          <div class="field"><label data-i18n="lblEmail">Почта (Email)</label><input data-key="email" placeholder="name@example.com" /></div>
+          <div class="field"><label data-i18n="lblPhone">Телефон</label><input data-key="phone" placeholder="+7 999 123 4567" /></div>
+          <div class="field"><label data-i18n="lblArrival">Дата прилёта</label><input type="date" data-key="arrivalDate" /></div>
+          <div class="field"><label data-i18n="lblDeparture">Дата вылета</label><input type="date" data-key="departureDate" /></div>
+          <div class="field"><label data-i18n="lblFlight">Номер рейса</label><input data-key="flightNumber" placeholder="SU 290" /></div>
+          <div class="field"><label data-i18n="lblHotel">Название отеля</label><input data-key="hotelName" placeholder="Hotel Name" /></div>
+        </div>
+
+        <label style="display:flex;align-items:flex-start;gap:7px;margin-top:8px;padding:7px 9px;border-radius:8px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:11px;line-height:1.35;color:#14532d;cursor:pointer;">
+          <input id="chkConfirmNoRisks" type="checkbox" data-key="confirmNoSecurityOrHealthRisks" style="margin-top:2px;width:auto;flex-shrink:0;" />
+          <span><strong data-i18n="safeNoStrong">Безопасные ответы «No»:</strong> <span data-i18n="safeNoDesc">не был в Конго и зонах лихорадки за 21 день, здоров, без судимостей и депортаций (автоматически выбирать «No», чтобы не отправить «Yes»)</span></span>
+        </label>
+
+        <details style="margin-top: 6px;">
+          <summary data-i18n="moreDataSummary">Ещё данные (адрес, бронь с вкладки, Индия)</summary>
+          <div style="margin-top: 8px; display: flex; flex-direction: column; gap: 6px;">
+            <div style="display: flex; gap: 6px;">
+              <input id="bookingQuickText" placeholder="Ссылка на отель или текст брони..." style="flex: 1; font-size: 11.5px; padding: 5px 7px;" />
+              <button id="btnParseBookingText" type="button" style="padding: 5px 9px; font-size: 11.5px;">Разобрать</button>
+            </div>
+            <button id="btnGrabHotelTab" class="btn secondary" type="button" style="width: 100%; font-size: 11.5px;">
+              Забрать отель или билет с открытой вкладки
+            </button>
+            <div id="grabHotelStatus" class="hint hidden"></div>
+          </div>
+          <div class="grid-2" style="margin-top: 8px;">
+            <div class="field"><label>Город прилёта</label><input data-key="destinationCity" placeholder="Bangkok (BKK)" /></div>
+            <div class="field"><label>Авиакомпания</label><input data-key="airlineName" placeholder="Aeroflot" /></div>
+            <div class="field"><label>Телефон отеля</label><input data-key="hotelPhone" placeholder="+66 2 652 9000" /></div>
+            <div class="field"><label>Цель поездки</label><input data-key="purposeOfVisit" placeholder="Tourism" /></div>
+            <div class="field">
+              <label>Срок визы</label>
+              <select data-key="visaDuration">
+                <option value="30 days">30 дней</option>
+                <option value="90 days">90 дней</option>
+                <option value="1 year">1 год</option>
+                <option value="5 years">5 лет</option>
+              </select>
+            </div>
+            <div class="field"><label>Дней в поездке</label><input type="number" min="1" max="365" data-key="lengthOfStayDays" placeholder="По датам" /></div>
+            <div class="field"><label>Дата выдачи паспорта</label><input type="date" data-key="issueDate" /></div>
+            <div class="field"><label>Место рождения</label><input data-key="birthPlace" placeholder="Moscow" /></div>
+            <div class="field"><label>Страна рождения</label><input data-key="birthCountry" placeholder="RUS" /></div>
+            <div class="field"><label>Город вылета</label><input data-key="departureCity" placeholder="Moscow" /></div>
+            <div class="field"><label>Профессия</label><input data-key="occupation" placeholder="Manager" /></div>
+            <div class="field"><label>Семейное положение</label><input data-key="maritalStatus" placeholder="Single / Married" /></div>
+            <div class="field"><label>Место работы</label><input data-key="employerName" placeholder="Компания" /></div>
+            <div class="field"><label>Имя отца</label><input data-key="fatherName" placeholder="Как в документах" /></div>
+            <div class="field"><label>Имя матери</label><input data-key="motherName" placeholder="Как в документах" /></div>
+          </div>
+          <div class="field"><label>Адрес отеля</label><input data-key="hotelAddress" placeholder="Улица, город" /></div>
+          <div class="field"><label>Домашний адрес</label><input data-key="residenceAddress" placeholder="Улица, город" /></div>
+        </details>
+      </section>
+
+      <!-- STEP 3: Choose Country & Launch Floating Widget on the Website -->
+      <section class="card" style="border-color: #bae6fd;">
+        <div class="card-title">
+          <span class="card-title-left">
+            <span class="step-dot">3</span>
+            <span data-i18n="step3Title">Куда подаёмся</span>
+          </span>
+          <span id="autoWatchBadge" class="badge hidden">Активен</span>
+        </div>
+
+        <div id="quickPortalFlags" class="quick-flags"></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="selDepartureCountry" data-i18n="lblDepCountry">Откуда вылет</label>
+            <div class="select-with-flag">
+              <img id="depFlagImg" class="flag-img" src="flags/ru.svg" alt="" />
+              <select id="selDepartureCountry" data-key="departureCountry"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="selDestPortal"><span data-i18n="lblAllCountries">Все страны</span> (<span id="allCountriesCount">48</span>)</label>
+            <div class="select-with-flag">
+              <img id="destFlagImg" class="flag-img" src="flags/th.svg" alt="" />
+              <select id="selDestPortal"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="portalInfoBox" class="portal-card"></div>
+
+        <!-- Mandatory user responsibility consent checkbox -->
+        <label id="disclaimerConsentBox" style="display:flex;gap:8px;align-items:flex-start;padding:9px 10px;margin:8px 0;border-radius:10px;background:#fffbeb;border:1.5px solid #f59e0b;color:#78350f;font-size:11.5px;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s;">
+          <input id="chkAcceptDisclaimer" type="checkbox" style="margin-top:2px;width:15px;height:15px;flex-shrink:0;accent-color:#0284c7;cursor:pointer;" />
+          <span data-i18n="disclaimerAcceptLabel">Понимаю и согласен: это всего лишь помощник. За все заполненные поля и отправку анкеты я несу ответственность сам, backpack.travel не несёт ответственности.</span>
+        </label>
+
+        <button id="btnGoAndFill" type="button" class="primary full" style="padding: 11px 12px; font-size: 13.5px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+          <span data-i18n="btnGoFill">Открыть сайт и запустить помощник</span>
+        </button>
+
+        <button id="btnLaunchOnCurrentTab" type="button" class="full" style="margin-top: 6px; font-size: 12px;" data-i18n="btnLaunchTab">
+          Показать помощник поверх текущей вкладки
+        </button>
+
+        <div class="muted" style="margin-top: 7px; text-align: center;" data-i18n-html="launchHint">
+          На сайте откроется окно <strong>eVisa Autofill Helper</strong> — поля начнут заполняться сами на каждом шаге. Эту панель можно закрыть.
+        </div>
+
+        <div id="fillResultBox" class="status-box hidden"></div>
+      </section>
+
+      <!-- Clear legal & responsibility disclaimer -->
+      <section class="disclaimer-box" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:10px 11px;display:flex;gap:8px;align-items:flex-start;color:#78350f;font-size:11.5px;line-height:1.42;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <strong style="color:#92400e;" data-i18n="disclaimerTitle">Важно:</strong> <span data-i18n-html="disclaimerBody">это всего лишь помощник, чтобы избавиться от рутины. <strong>Анкету заполняете, проверяете и отправляете вы сами.</strong> Мы не несём ответственности, если какое-то поле заполнится неправильно — обязательно проверяйте все данные перед отправкой.</span>
+        </div>
+      </section>
+
+      <!-- Collapsed Settings (out of sight for normal users) -->
+      <section class="card" style="padding: 8px 12px;">
+        <details>
+          <summary data-i18n="settingsSummary">Настройки и тест</summary>
+          <div style="margin-top: 8px;">
+            <div id="remoteConfigStatus" class="muted" style="margin-bottom: 6px; font-size: 11px;">База стран и правил: загрузка...</div>
+            <button id="btnRefreshRemoteConfig" type="button" style="width: 100%; font-size: 11.5px; padding: 6px 8px; margin-bottom: 8px;" data-i18n="btnRefreshDb">
+              Обновить базу стран и правил с backpack.travel
+            </button>
+            <button id="btnSpecimen" type="button" style="width: 100%; font-size: 11.5px; padding: 6px 8px; margin-bottom: 8px;">
+              Подставить тестовый паспорт
+            </button>
+            <button id="btnFillStep" type="button" style="width: 100%; font-size: 11.5px; padding: 6px 8px; margin-bottom: 8px;">
+              Заполнить текущую вкладку отсюда
+            </button>
+            <label class="muted" style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px; cursor: pointer">
+              <input id="chkAutoFillAfterScan" type="checkbox" />
+              Заполнять открытую вкладку сразу после скана паспорта
+            </label>
+            <div class="field">
+              <label>Подбор полей</label>
+              <select id="mapperEngine">
+                <option value="backpack-proxy" selected>Умный подбор (backpack.travel)</option>
+                <option value="local">Только локальные правила (без сети)</option>
+                <option value="deepseek">Свой ключ (совместимый API)</option>
+                <option value="gemini">Свой резервный ключ</option>
+              </select>
+            </div>
+            <div id="proxyUrlWrap" class="field hidden">
+              <label>Адрес сервиса</label>
+              <input id="proxyApiUrl" type="text" value="https://backpack.travel/api/visa-autofill/map-schema" />
+            </div>
+            <div id="geminiKeyWrap" class="field hidden">
+              <label id="llmKeyLabel">API-ключ</label>
+              <input id="geminiApiKey" type="password" placeholder="sk-... / AIza..." />
+            </div>
+            <div class="field">
+              <label>Распознавание паспорта</label>
+              <select id="ocrEngineMode">
+                <option value="hybrid">Автоматически</option>
+                <option value="paddle">Глубокое распознавание</option>
+                <option value="tesseract">Быстрое чтение</option>
+              </select>
+            </div>
+            <label class="muted" style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px; cursor: pointer">
+              <input id="chkAutoAlign" type="checkbox" checked />
+              Автовыравнивание фото паспорта
+            </label>
+            <details id="payloadInspectDetails" class="hidden">
+              <summary>Технический лог</summary>
+              <div class="btn-row" style="margin-top: 6px;">
+                <button id="btnCopyDebug" type="button" style="flex: 1; font-size: 11.5px; padding: 5px 8px;">Скопировать</button>
+              </div>
+              <pre id="payloadInspectOut"></pre>
+            </details>
+          </div>
+        </details>
+      </section>
+
+      <footer class="brand-footer" style="display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 8px 14px;border-top:1px solid #e2e8f0;margin-top:2px;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span id="footerBrandBy" style="font-size:11px;color:#64748b;font-weight:500;">от</span>
+          <a id="footerBrandLink" href="https://backpack.travel/ru/" target="_blank" rel="noopener noreferrer" title="backpack.travel" style="display:inline-flex;align-items:baseline;gap:1px;text-decoration:none;">
+            <img src="icons/backpack-logo-dark.svg" alt="backpack.travel" style="height:17px;width:auto;display:block;transform:translateY(2px);" />
+            <span style="font-size:12.5px;color:#0088D2;font-weight:700;letter-spacing:-0.01em;">.travel</span>
+          </a>
+        </div>
+        <nav id="footerLinksNav" aria-label="Разделы backpack.travel" style="display:flex;flex-wrap:wrap;justify-content:center;gap:5px 8px;font-size:11px;">
+          <a href="https://backpack.travel/ru/visa-free/" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;font-weight:600;">Визы и безвиз</a>
+          <span style="color:#cbd5e1;">&bull;</span>
+          <a href="https://backpack.travel/ru/entry-rules/" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;font-weight:600;">Правила въезда</a>
+          <span style="color:#cbd5e1;">&bull;</span>
+          <a href="https://backpack.travel/ru/countries/" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;font-weight:600;">Страны</a>
+          <span style="color:#cbd5e1;">&bull;</span>
+          <a href="https://backpack.travel/ru/routes/" target="_blank" rel="noopener noreferrer" style="color:#0284c7;text-decoration:none;font-weight:600;">Маршруты</a>
+        </nav>
+      </footer>
+    </main>
+
+    <script src="vendor/tesseract.min.js"></script>
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

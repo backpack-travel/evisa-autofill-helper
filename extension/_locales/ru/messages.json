@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "eVisa Autofill Helper от backpack.travel"
+  },
+  "extDesc": {
+    "message": "Помощник для заполнения анкет e-Visa и карт въезда из паспорта в браузере. Проверяйте все поля сами перед отправкой."
+  },
+  "actionTitle": {
+    "message": "eVisa Autofill Helper от backpack.travel"
+  }
+}

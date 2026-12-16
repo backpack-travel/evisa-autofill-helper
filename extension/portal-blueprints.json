@@ -1,0 +1,2757 @@
+{
+  "version": "1.0.0",
+  "auditedAt": "2026-12-14",
+  "scope": "tourist_visas_and_arrival_cards",
+  "portals": [
+    {
+      "id": "cn-arrival",
+      "countryIso2": "CN",
+      "countryNameRu": "Китай",
+      "portalName": "China Foreigner Arrival Card (NIA)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+      "liveAuditStatus": "OFFICIAL_CATALOG_VERIFIED_2026",
+      "gate": "Официальный портал Национального управления иммиграции КНР (NIA, только домен .gov.cn; также доступно в приложении NIA 12367, WeChat/Alipay или по QR/киоску в аэропорту)",
+      "uiStack": "NIA Web Portal (PC & Mobile) + WeChat/Alipay mini-program",
+      "officialFee": "$0 (бесплатно; остерегаться платных посредников)",
+      "timing": "Заранее до вылета (или по QR/терминалу в аэропорту прилёта)",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "firstName",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Номера рейсов прилёта и вылета, пункт въезда и адрес/телефон отеля в Китае",
+        "Страны, посещённые за последние 2 года, и контакт принимающей стороны/отеля",
+        "Альтернатива сайту: официальное приложение NIA 12367, мини-программа в WeChat/Alipay или бумажная/QR-карта на границе",
+        "Шаг 3: для безвиза РФ (30 дней до 31.12.2028) переключите «Имеется ли виза» с «Да» на «Нет» → выберите «Безвизовый въезд»; в финале требуется рукописная подпись мышкой/пальцем"
+      ],
+      "stepsScenario": [
+        "1. Открыть официальный портал s.nia.gov.cn/ArrivalCardFillingPC/ (или приложение NIA 12367 / мини-программу WeChat)",
+        "2. Заполнить паспортные данные латиницей: фамилия, имя, номер загранпаспорта, гражданство, дата рождения, пол",
+        "3. Указать номера рейсов прилёта/вылета, цель поездки (Tourism), город, название и адрес отеля в Китае",
+        "4. Проверить данные, отправить анкету и сохранить готовый QR-код на телефон для паспортного контроля в КНР"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "CN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 30 дней безвиз (продлён до 31.12.2028), но миграционная карта иностранца (China Arrival Card) обязательна — её можно заполнить бесплатно онлайн на s.nia.gov.cn заранее до вылета или в аэропорту.",
+          "DEFAULT": "Обязательная бесплатная миграционная карта иностранца (NIA) для въезда в материковый Китай (включая безвизовый въезд до 30 дней)."
+        }
+      }
+    },
+    {
+      "id": "th-tdac",
+      "countryIso2": "TH",
+      "countryNameRu": "Таиланд",
+      "portalName": "Thailand Digital Arrival Card (TDAC)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://tdac.immigration.go.th/arrival-card/",
+      "liveAuditStatus": "CAPTCHA_ON_ENTRY_STEP1_FROM_USER",
+      "gate": "Cloudflare Turnstile on /home before 'Arrival Card' button activates",
+      "uiStack": "Vue/SPA, flat 2-column CSS grid, custom 'Select or enter' comboboxes, cascading yyyy/mm/dd date dropdowns",
+      "officialFee": "$0 (бесплатно; остерегаться сайтов-посредников)",
+      "timing": "За 72 часа до прилёта",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "surname",
+        "firstName",
+        "middleName",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "departureCountry",
+        "occupation",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress",
+        "email"
+      ],
+      "extraDataRequired": [
+        "Страна проживания (Country/Territory of Residence)",
+        "Город проживания",
+        "Режим транспорта (Air) и тип жилья (Hotel)",
+        "Декларация здоровья (страны за последние 14 дней — только человек)",
+        "При выборе типа жилья HOTEL поля District/Sub-District становятся необязательными — достаточно Province и адреса отеля латиницей без лишних запятых"
+      ],
+      "stepsScenario": [
+        "0. Пройти Cloudflare Turnstile на /home и нажать 'Arrival Card' (человек)",
+        "1. Personal Information: паспорт, ФИО, дата рождения (yyyy→mm→dd), пол, профессия, страна проживания",
+        "2. Trip & Accommodation Information: дата прилёта, рейс, страна вылета, тип и адрес отеля в Таиланде",
+        "3. Health Declaration & Email: страны за 14 дней + подтверждение email и получение QR (человек)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "TH"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: с 15 сентября 2026 безвиз составляет 30 дней (+ 1 продление на 30 дн; по земле до 2 раз в год), цифровая карта TDAC обязательна за 72 ч до прилёта.",
+          "DEFAULT": "Обязательна для всех иностранных граждан за 72 ч до прилёта (с 15.09.2026 базовый безвиз для большинства стран — 30 дней)."
+        }
+      }
+    },
+    {
+      "id": "sg-sgac",
+      "countryIso2": "SG",
+      "countryNameRu": "Сингапур",
+      "portalName": "SG Arrival Card (SGAC)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://eservices.ica.gov.sg/sgarrivalcard/",
+      "step1Url": "https://eservices.ica.gov.sg/arrivalcard/sgac/fvipa/submit",
+      "liveAuditStatus": "FORM_INSPECTED_DESKTOP_AND_MOBILE_390",
+      "gate": "Без CAPTCHA на входе ('I am a Visitor' → 'Fill in Manually'); осторожно с быстрым перебором выпадашек (bot protection) и CAPTCHA на финале",
+      "uiStack": "Angular 21 + Angular Material MDC (адаптивная 390x844, 0 горизонтального скролла; duplicate IDs on split D D / M M / Y Y Y Y dates; плавающая кнопка 'Help us improve' внизу слева перекрывает поля — решается scrollIntoView center)",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 3 дня до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "fullName",
+        "passportNumber",
+        "expiryDate",
+        "sex",
+        "birthDate",
+        "nationality",
+        "birthCountry",
+        "email",
+        "phoneCountryCode",
+        "phoneLocalNumber",
+        "departureCity",
+        "purposeOfVisit",
+        "departureDate"
+      ],
+      "extraDataRequired": [
+        "Город вылета перед Сингапуром (Last City) и следующий город после (Next City)",
+        "Место проживания в родной стране",
+        "2 вопроса декларации (другое имя в паспорте + симптомы здоровья — только человек)"
+      ],
+      "stepsScenario": [
+        "0. Выбрать 'Continue in English' → 'I am a Visitor' → 'Fill in Manually'",
+        "1. Traveller Details: дата прилёта (радиокнопки на 3 дня), полное имя, паспорт, даты (D D / M M / Y Y Y Y), контакты (раздельный код страны + номер), маршрут",
+        "2. Декларации здоровья/имени (только человек), проверка и отправка"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "SG"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: обязательна всегда (и при 96-часовом безвизовом транзите, и при въезде по визе Сингапура).",
+          "DEFAULT": "Обязательна для всех иностранных путешественников за 3 дня до прилёта (не заменяет визу, если виза нужна)."
+        }
+      }
+    },
+    {
+      "id": "lk-eta",
+      "countryIso2": "LK",
+      "countryNameRu": "Шри-Ланка",
+      "portalName": "Sri Lanka Electronic Travel Authorization (ETA)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://eta.gov.lk/slvisa/",
+      "step1Url": "https://eta.gov.lk/etaslvisa/etaNavServ",
+      "liveAuditStatus": "FORM_INSPECTED_DESKTOP_AND_MOBILE_390",
+      "gate": "Без CAPTCHA на входе (English → Apply [window.open popup!] → I Agree → Tourist ETA → Individual); на Next в formS_1.js есть скрытая проверка idHiddenrecapcha",
+      "uiStack": "Legacy Java JSP/Servlet, HTML tables без <meta name='viewport'> (ширина ~899px → на мобильном 390x844 переполнение на 509px!), scwShow readOnly-календари, onpaste отключён на 16 полях (наш native setter обходит его чисто)",
+      "officialFee": "$0 для 40 стран (с 25.05.2026: РФ, США, UK, ЕС, Казахстан и др. — 30 дней бесплатно)",
+      "timing": "За 3–7 дней до вылета",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "salutation",
+        "birthDate",
+        "sex",
+        "nationality",
+        "birthCountry",
+        "occupation",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "departureCountry",
+        "arrivalDate",
+        "purposeOfVisit",
+        "departureCity",
+        "airlineName",
+        "flightNumber",
+        "residenceAddress",
+        "hotelAddress",
+        "email",
+        "phone"
+      ],
+      "extraDataRequired": [
+        "Обращение Title (MR/MISS — выводится из пола)",
+        "Повторный ввод DOB, номера паспорта и email (заполняется автоматически несмотря на запрет Ctrl+V на 16 полях!)",
+        "Город/штат/индекс домашнего адреса",
+        "3 вопроса по визам Шри-Ланки (QN1–QN3) + галка подтверждения (только человек)",
+        "Для мобильного WebView: перехватывать window.open (Apply открывает popup-окно)"
+      ],
+      "stepsScenario": [
+        "0. Закрыть модалку Important Notices → English → Apply (открывает popup etaNavServ?payType=1) → I Agree → Tourist ETA → Apply for an Individual",
+        "1. Единая большая анкета (47 полей): паспорт, повторные проверки, 5 дат (readOnly scwShow), перелёт, адрес дома и адрес на Шри-Ланке",
+        "2. Ответить вручную на 3 вопроса QN1–QN3, отметить подтверждение, Next → Step 2 Review Information → Step 3 Payment Options → Step 4 ETA Confirmation"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "LK",
+          "SG",
+          "MV",
+          "SC"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: 30-дневная туристическая ETA оформляется бесплатно, но ОБЯЗАТЕЛЬНА заранее онлайн на eta.gov.lk до вылета.",
+          "DEFAULT": "Обязательная электронная виза ETA до вылета (кроме граждан Сингапура, Мальдив и Сейшел)."
+        }
+      }
+    },
+    {
+      "id": "cu-dviajeros",
+      "countryIso2": "CU",
+      "countryNameRu": "Куба",
+      "portalName": "D'Viajeros (обязательная анкета въезда)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://dviajeros.mitrans.gob.cu/inicio",
+      "step1Url": "https://dviajeros.mitrans.gob.cu/datosPersonales",
+      "liveAuditStatus": "ALL_5_STEPS_INSPECTED_DESKTOP_AND_MOBILE_390",
+      "gate": "Шаги 1–4 полностью клиентские (0 POST-запросов). Финальная отправка + CAPTCHA только на шаге 5 (/declaracionJurada)",
+      "uiStack": "Angular + Bootstrap 4 + angular2-multiselect (.cuppa-dropdown), испанский интерфейс, раздельные поля Día/Mes/Año; на 390x844 те же виджеты, открытый .cuppa-dropdown перекрывает поля ниже",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа до вылета (QR проверяют на стойке регистрации)",
+      "autoFillCoveragePct": 92,
+      "standardDataUsed": [
+        "firstName",
+        "middleName",
+        "surname",
+        "birthDate",
+        "sex",
+        "nationality",
+        "passportNumber",
+        "departureCountry",
+        "email",
+        "phone",
+        "arrivalDate",
+        "flightNumber",
+        "airlineName",
+        "destinationCity",
+        "purposeOfVisit",
+        "accommodationType",
+        "hotelName",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Шаг 2: опционально номер e-Visa (для граждан РФ безвиз — можно оставить пустым, предупреждение не блокирует)",
+        "Шаг 3: выбор типа жилья (Hotel → список 416 отелей, или Casa renta → адрес + провинция + муниципалитет) + страны/симптомы за 15 дней (человек)",
+        "Шаг 4: таможенная декларация (валюта >$5000 / товары — только человек)",
+        "Шаг 5: чекбокс 'Estoy de acuerdo' + графическая CAPTCHA (только человек)"
+      ],
+      "stepsScenario": [
+        "0. Нажать 'Crear Formulario' на /inicio",
+        "1. /datosPersonales (13 полей): имя, фамилия, ДР (Día/Mes/Año), пол (Masculino/Femenino), гражданство и страна проживания (cuppa-dropdown), паспорт, email, телефон",
+        "2. /datosMigratorios (6–7 полей): дата прилёта, номер рейса, авиакомпания (123), страна вылета, аэропорт Кубы (HAV/VRA/...), цель (Turismo)",
+        "3. /datosSanitarios: тип жилья (Hotel/Casa renta) → отель/адрес; страны и симптомы за 15 дней + анкета COVID (только человек)",
+        "4. /datosDeAduana: вопрос 'Есть что декларировать?' (Si/No — только человек)",
+        "5. /declaracionJurada: галка 'Estoy de acuerdo' + CAPTCHA + финальная отправка и PDF с QR (только человек)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 90 дней безвиз, но анкета D'Viajeros с QR-кодом обязательна за 72 ч до вылета (поле e-Visa оставить пустым).",
+          "DEFAULT": "Обязательна для всех прибывающих на Кубу за 72 ч до вылета; гражданам визовых стран также нужна кубинская e-Visa."
+        }
+      }
+    },
+    {
+      "id": "kh-arrival",
+      "countryIso2": "KH",
+      "countryNameRu": "Камбоджа",
+      "portalName": "Cambodia e-Arrival (CeA)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://arrival.gov.kh/",
+      "step1Url": "https://arrival.gov.kh/e-arrival/foreigner/individual-form/draft",
+      "liveAuditStatus": "FORM_INSPECTED",
+      "gate": "Без CAPTCHA и без обязательной регистрации ('Submit e-Arrival' → 'Sign in as Guest')",
+      "uiStack": "Angular 16 + Angular Material MDC (mat-select Day/Month/Year, readOnly inputs opening searchable mat-dialog country pickers)",
+      "officialFee": "$0 (бесплатно; отдельная виза e-Visa или VOA оплачивается отдельно)",
+      "timing": "За 7 дней до прилёта",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "passportNumber",
+        "issuingCountry",
+        "expiryDate",
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "birthCountry"
+      ],
+      "extraDataRequired": [
+        "Страна рождения (Country of birth — отдельный модальный список)",
+        "На шагах 2–4: фото/селфи, маршрут, отель, таможенная и медицинская декларации"
+      ],
+      "stepsScenario": [
+        "0. Нажать 'Submit e-Arrival' → 'Sign in as Guest'",
+        "1. Profile: паспорт, страна выдачи (модальный поиск), срок действия (Day/Month/Year mat-select), ФИО, пол, ДР, страна рождения",
+        "2. Шаги 2–5: фото, перелёт/отель, таможня/здоровье, QR-код"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "KH"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: бесплатная e-Arrival обязательна за 7 дней до прилёта; отдельно нужна виза (e-Visa онлайн или VOA по прилёту $30).",
+          "DEFAULT": "Обязательная бесплатная карта въезда за 7 дней до прилёта (виза оформляется отдельно, если требуется)."
+        }
+      }
+    },
+    {
+      "id": "in-evisa",
+      "countryIso2": "IN",
+      "countryNameRu": "Индия",
+      "portalName": "Indian e-Visa (e-Tourist)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "step1Url": "https://indianvisaonline.gov.in/evisa/Registration",
+      "liveAuditStatus": "FORM_INSPECTED",
+      "gate": "Вход только кликом с /evisa/tvoa.html → Gatekeeper modal → image CAPTCHA на шаге 1 (создаёт черновик на сервере)",
+      "uiStack": "Java JSP/Struts + jQuery UI (.ui-dialog, .hasDatepicker, readOnly arrival date, preventPaste on body)",
+      "officialFee": "$10–$80 (зависит от сезона и срока 30 дн / 1 год / 5 лет)",
+      "timing": "Минимум за 4 дня до вылета",
+      "autoFillCoveragePct": 65,
+      "standardDataUsed": [
+        "passportNumber",
+        "nationality",
+        "fullName",
+        "passportType",
+        "destinationCity",
+        "birthDate",
+        "email",
+        "arrivalDate"
+      ],
+      "extraDataRequired": [
+        "Тип паспорта (ORDINARY PASSPORT — ставим автоматически)",
+        "На шагах 2–5 (ОБЯЗАТЕЛЬНО для туристической e-Visa Индии!): ФИО и место рождения ОТЦА и МАТЕРИ, религия, образование, видимые приметы, семейное положение, работодатель (название/адрес), посещённые страны за 10 лет, контакт в Индии (отель) и дома, скан паспорта строго PDF + фото JPG",
+        "ВАЖНАЯ ЛОВУШКА (Шаг 5 AdditionalQuestions): по умолчанию сайт Индии отмечает «Yes» на всех 6 вопросах о судимости/депортации/терроризме — обязательно вручную переключите их на «No» (если не привлекались), иначе будет отказ! На старте также добавлен поп-ап про Конго (21 день) и единый список из 55 подтипов виз"
+      ],
+      "stepsScenario": [
+        "0. Открыть /evisa/tvoa.html → кликнуть 'Apply here for e-Visa' → заполнить Gatekeeper-модалку (паспорт, гражданство, ФИО)",
+        "1. Step 1 Registration: гражданство, тип паспорта, порт прилёта, ДР, email × 2, дата прилёта → ввести CAPTCHA и отметить инструкции вручную",
+        "2. Шаги 2–6: личные данные, родители, работа, поездка, вопросы безопасности (человек), загрузка PDF паспорта + JPG фото, оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "IN",
+          "NP",
+          "BT"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: e-Visa обязательна заранее (30 дней / 1 год / 5 лет); анкета подробная (родители, работа, образование).",
+          "DEFAULT": "Туристическая e-Visa Индии доступна для 160+ стран минимум за 4 дня до прилёта."
+        }
+      }
+    },
+    {
+      "id": "ke-eta",
+      "countryIso2": "KE",
+      "countryNameRu": "Кения",
+      "portalName": "Kenya Electronic Travel Authorization (eTA)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.etakenya.go.ke/",
+      "step1Url": "https://etakenya.go.ke/form/apply/residence-country",
+      "liveAuditStatus": "MOBILE_390_AND_STEPS_1_TO_3_INSPECTED",
+      "gate": "Без CAPTCHA на шагах 1–3 (Phoenix LiveView WebSocket /live, 0 HTTP-запросов на переходы); на шаге 3 обязательна загрузка скана паспорта (.sr-only <input type='file' name='passport'>) перед переходом дальше",
+      "uiStack": "Elixir Phoenix LiveView + Tailwind CSS (адаптивная 390x844, 0 горизонтального скролла; списки с флагами <li role='option'><a href='#'>; загрузка паспорта через 1x1px .sr-only input[type=file][name=passport])",
+      "officialFee": "~$30–$34",
+      "timing": "Минимум за 3 дня до вылета",
+      "autoFillCoveragePct": 82,
+      "standardDataUsed": [
+        "departureCountry",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "hotelName",
+        "hotelAddress",
+        "flightNumber",
+        "arrivalDate",
+        "departureDate",
+        "passportScanFile",
+        "bookingDocFile"
+      ],
+      "extraDataRequired": [
+        "Скан/фото паспорта JPG/PNG/PDF на шаге 3 (подставляем очищенный локальный скан автоматически!)",
+        "Селфи или паспортное портретное фото (обязательно всем туристам)",
+        "Подтверждение авиабилетов туда-обратно + бронь отеля/жилья",
+        "Сертификат от жёлтой лихорадки (если прилёт из эндемичной страны)"
+      ],
+      "stepsScenario": [
+        "0. Apply Now → переход на /form/apply/residence-country (LiveView)",
+        "1. /residence-country: выбор страны проживания (🇷🇺 Russia) → Continue",
+        "2. /application-type: выбор Individual Application (или Group до 6 чел.)",
+        "3. /individual/passport-information: автоприкрепление скана паспорта в .sr-only input[name='passport'] → Continue",
+        "4. Далее по мастеру: селфи, контакты, перелёт/отель, декларация, оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "KE",
+          "UG",
+          "TZ",
+          "RW",
+          "BI",
+          "SS",
+          "CD"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: eTA (~$30–34) обязательна до вылета (скан паспорта, селфи, бронь отеля и билет).",
+          "DEFAULT": "Обязательная eTA до вылета для всех стран вне Восточноафриканского сообщества (EAC)."
+        }
+      }
+    },
+    {
+      "id": "tw-twac",
+      "countryIso2": "TW",
+      "countryNameRu": "Тайвань",
+      "portalName": "TWAC Taiwan Arrival Card",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://twac.immigration.gov.tw/",
+      "step1Url": "https://twac.immigration.gov.tw/submit",
+      "liveAuditStatus": "MOBILE_390_AND_ALL_5_STEPS_SPECCED",
+      "gate": "Шаг 1 требует одноразовый код с email (OTP, действует 5 мин, без CAPTCHA); на /update есть графическая CAPTCHA",
+      "uiStack": "React SPA (адаптивная 390x844, 0 горизонтального скролла, sticky-шапка 60–82px; на шаге 1 сломанный <label for='email'>, спасает атрибут title)",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 7 дней до прилёта (официально на портале TWAC)",
+      "autoFillCoveragePct": 86,
+      "standardDataUsed": [
+        "email",
+        "fullName",
+        "passportNumber",
+        "expiryDate",
+        "sex",
+        "birthDate",
+        "nationality",
+        "birthCountry",
+        "departureCountry",
+        "phoneCountryCode",
+        "phoneLocalNumber",
+        "occupation",
+        "arrivalDate",
+        "flightNumber",
+        "departureDate",
+        "purposeOfVisit",
+        "hotelName",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Шаг 1: одноразовый код с email (OTP на 5 минут — вводит человек; почтовые сервисы КНР часто не доставляют)",
+        "Шаг 2: Visa Type (Holding a visa vs No VISA + номер визы, если есть), раздельный код страны телефона + мобильный, профессия",
+        "Шаг 3: ОБЯЗАТЕЛЬНО номер ОБРАТНОГО рейса (Intended Departure Flight Number) + дата вылета + тип жилья (Hotel Name / Residential Address / Transfer)",
+        "Шаг 4: чекбокс декларации ответственности (только человек)"
+      ],
+      "stepsScenario": [
+        "0. Нажать 'Submit Arrival Card' → 'START'",
+        "1. Email Verification: автозаполняем email, человек нажимает SEND VERIFICATION CODE и вводит OTP из письма",
+        "2. Traveler Information: полное имя, паспорт, срок действия, пол, ДР, гражданство, страна рождения, страна проживания, тип визы, телефон (код+номер), профессия, дата прилёта",
+        "3. Itinerary: номер рейса прилёта, номер обратного рейса, дата вылета, цель визита, отель/адрес на Тайване",
+        "4. Review + галка декларации (человек) → 5. Confirmation (номер карты и PDF на email)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "TW"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: предварительно нужна виза Тайваня; карта TWAC заполняется онлайн за 7 дней до прилёта.",
+          "DEFAULT": "Заполняется онлайн за 7 дней до прилёта иностранными гражданами без вида на жительство Тайваня."
+        }
+      }
+    },
+    {
+      "id": "vn-evisa",
+      "countryIso2": "VN",
+      "countryNameRu": "Вьетнам",
+      "portalName": "Vietnam National Electronic Visa System",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://evisa.gov.vn/",
+      "liveAuditStatus": "UNREACHABLE_SPA_400",
+      "gate": "На момент аудита CDN портала отдавал HTTP 400 на чанк @vueuse-*.js (белый экран SPA); стек подтверждён по ассетам: Vue 3 + Ant Design Vue",
+      "uiStack": "Vue 3 + Ant Design Vue (.ant-select, .ant-picker) + Pinia",
+      "officialFee": "$25 (однократная) / $50 (мульти)",
+      "timing": "За 5–7 рабочих дней до вылета (гражданам РФ до 45 дней безвиз)",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "residenceAddress",
+        "purposeOfVisit",
+        "arrivalDate",
+        "departureDate",
+        "destinationCity",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Портретное фото 4×6 (отдельно от скана паспорта)",
+        "Религия (можно 'None')",
+        "Пункт въезда и выезда (аэропорт)",
+        "Вопросы по предыдущим поездкам/нарушениям во Вьетнаме + CAPTCHA (человек)"
+      ],
+      "stepsScenario": [
+        "0. Открыть evisa.gov.vn → e-Visa for Foreigners → принять условия",
+        "1. Единая длинная форма Ant Design Vue: фото + скан паспорта, данные паспорта, маршрут, отель, декларация + CAPTCHA → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "conditionalPassports": [
+          "RU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "JP",
+          "KR",
+          "BY"
+        ],
+        "exemptPassports": [
+          "VN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 45 дней безвиз; e-Visa ($25/$50) нужна ТОЛЬКО если поездка длится 46–90 дней или нужен мульти-въезд.",
+          "EU": "Для граждан части стран ЕС (DE/FR/ES/IT/SE и др.): до 45 дней безвиз; e-Visa нужна на срок 46–90 дней.",
+          "DEFAULT": "Туристическая e-Visa Вьетнама до 90 дней ($25 однократная / $50 мульти)."
+        }
+      }
+    },
+    {
+      "id": "my-mdac",
+      "countryIso2": "MY",
+      "countryNameRu": "Малайзия",
+      "portalName": "Malaysia Digital Arrival Card (MDAC)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://imigresen-online.imi.gov.my/mdac/main",
+      "step1Url": "https://imigresen-online.imi.gov.my/mdac/main?registerMain",
+      "liveAuditStatus": "TIMEOUT_ON_STEP1",
+      "gate": "Главная страница открылась (Bootstrap + jQuery), но переход ?registerMain превысил таймаут 10с (сервер МИД Малайзии часто медленно отвечает ночью)",
+      "uiStack": "Bootstrap + jQuery",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 3 дня до прилёта",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "fullName",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "expiryDate",
+        "email",
+        "phoneCountryCode",
+        "phoneLocalNumber",
+        "arrivalDate",
+        "departureDate",
+        "departureCountry",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Режим прибытия (Air/Land/Sea)",
+        "Последний порт посадки (Last Port of Embarkation)",
+        "Штат и почтовый индекс отеля в Малайзии"
+      ],
+      "stepsScenario": [
+        "0. Закрыть модалку ANNOUNCEMENT → нажать Register (?registerMain)",
+        "1. Заполнить 1 страницу (паспорт + контакты + даты + отель) → Submit (человек)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "MY",
+          "SG"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 30 дней безвиз, но цифровая карта MDAC обязательна за 3 дня до прилёта.",
+          "DEFAULT": "Обязательна для большинства иностранных туристов за 3 дня до прилёта."
+        }
+      }
+    },
+    {
+      "id": "id-allindonesia",
+      "countryIso2": "ID",
+      "countryNameRu": "Индонезия",
+      "portalName": "All Indonesia Digital Arrival Card",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://allindonesia.imigrasi.go.id/",
+      "liveAuditStatus": "OFFICIAL_CATALOG_VERIFIED_2026",
+      "gate": "Официальный единый портал Иммиграции Индонезии (объединяет карту въезда, таможенную декларацию e-CD и здоровье в один QR-код)",
+      "uiStack": "Web SPA (мобильная и десктопная версии + официальное приложение All Indonesia)",
+      "officialFee": "$0 (бесплатно; с российского IP возможен 403 CloudFront — открывать через VPN; не заменяет e-VOA)",
+      "timing": "За 72 часа (3 дня) до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "firstName",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Таможенная декларация (багаж, наличные свыше 100 млн IDR, ввозимая электроника/IMEI — только человек)",
+        "Декларация здоровья и карантина (симптомы и страны за 21 день — только человек)",
+        "Отдельно оформляется e-VOA (500 000 IDR) или виза по прилёту, если для вашего паспорта нужна виза"
+      ],
+      "stepsScenario": [
+        "1. Выбрать тип пассажира (Foreign Visitor) и ввести паспортные данные (ФИО, номер паспорта, гражданство, дата рождения)",
+        "2. Указать рейс, дату прилёта, порт въезда (Бали DPS / Джакарта CGK и др.) и адрес проживания в Индонезии",
+        "3. Заполнить таможенную декларацию e-CD и блок здоровья/карантина (только человек)",
+        "4. Подтвердить анкету и сохранить единый QR-код на телефон для прохождения паспортного и таможенного контроля"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: единая бесплатная карта въезда All Indonesia (иммиграция + таможня e-CD + здоровье) обязательна за 72 ч до прилёта (дополнительно к визе/e-VOA).",
+          "DEFAULT": "Обязательная бесплатная единая карта въезда (иммиграция, таможня e-CD и здоровье) для всех прибывающих в Индонезию за 72 ч до прилёта."
+        }
+      }
+    },
+    {
+      "id": "id-evoa",
+      "countryIso2": "ID",
+      "countryNameRu": "Индонезия / Бали",
+      "portalName": "Indonesia e-VOA (Imigrasi)",
+      "visaCategory": "tourist_evoa",
+      "officialUrl": "https://evisa.imigrasi.go.id/",
+      "liveAuditStatus": "HTTP_403_GEO_OR_WAF",
+      "gate": "Отдал HTTP 403 Access Forbidden в headless-браузере (WAF/геоблок — в обычном Chrome пользователя открывается нормально)",
+      "uiStack": "SPA (требует живой Chrome пользователя)",
+      "officialFee": "500 000 IDR (~$32)",
+      "timing": "За 2–14 дней до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "fullName",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "expiryDate",
+        "issueDate",
+        "email",
+        "phone",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Портретное фото (селфи/4×6)",
+        "Обратный билет строго ЗА пределы Индонезии",
+        "Провинция, округ (Regency) и почтовый индекс отеля на Бали/в Индонезии"
+      ],
+      "stepsScenario": [
+        "0. Выбрать гражданство → Tourist → B1 (Visa on Arrival 30 days)",
+        "1. Загрузить паспорт + портрет, проверить автозаполненные поля, вписать отель и рейс → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "ID",
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "PH",
+          "KH",
+          "LA",
+          "BN",
+          "MM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: e-VOA (500 000 IDR, ~$32) на 30 дней с продлением ещё на 30 дней (нужна иностранная карта или оплата VOA по прилёту) + отдельно бесплатная карта All Indonesia.",
+          "DEFAULT": "Туристическая e-VOA (B1) на 30+30 дней для 90+ стран (ЕС, США, РФ, UK, Австралия и др.) + отдельно карта All Indonesia."
+        }
+      }
+    },
+    {
+      "id": "kh-evisa",
+      "countryIso2": "KH",
+      "countryNameRu": "Камбоджа",
+      "portalName": "Cambodia e-Visa (Tourist T-Class)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://www.evisa.gov.kh/",
+      "liveAuditStatus": "CAPTCHA_ON_ENTRY",
+      "gate": "Блокируется Nexusguard CAPTCHA ('I'm not a robot') на стартовой странице",
+      "uiStack": "Защищено Nexusguard на входе",
+      "officialFee": "$30 + $6 сбор",
+      "timing": "За 3–5 рабочих дней до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "arrivalDate",
+        "destinationCity",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Портретное фото JPG/PNG",
+        "Пункт въезда (Phnom Penh / Siem Reap / Sihanoukville)",
+        "Отдельно оформить бесплатную Cambodia e-Arrival (arrival.gov.kh)"
+      ],
+      "stepsScenario": [
+        "0. Пройти Nexusguard CAPTCHA (человек) → Apply Now → Tourist (T)",
+        "1. Паспорт, фото, дата въезда, отель → проверка → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "KH",
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "PH",
+          "ID",
+          "LA",
+          "BN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: туристическая виза обязательна ($36 онлайн e-Visa или $30 по прилёту) + отдельно бесплатная e-Arrival.",
+          "DEFAULT": "Туристическая e-Visa (T-Class, $36) за 3–5 дней до вылета + отдельно бесплатная Cambodia e-Arrival."
+        }
+      }
+    },
+    {
+      "id": "eg-evisa",
+      "countryIso2": "EG",
+      "countryNameRu": "Египет",
+      "portalName": "Egypt e-Visa Portal",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://visa2egypt.gov.eg/",
+      "liveAuditStatus": "LOGIN_AND_CAPTCHA_REQUIRED",
+      "gate": "Обязательная регистрация/логин (/eVisa/SignIn) + CAPTCHA на странице входа",
+      "uiStack": "Java Servlet/JSP + jQuery",
+      "officialFee": "$25 (однократная) / $60 (мульти)",
+      "timing": "Минимум за 7 дней до вылета",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "birthPlace",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "occupation",
+        "email",
+        "phone",
+        "residenceAddress",
+        "arrivalDate",
+        "departureDate",
+        "hotelName",
+        "hotelAddress",
+        "hotelPhone",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Личный аккаунт на visa2egypt.gov.eg",
+        "Данные принимающей стороны (название, адрес, телефон и email отеля)",
+        "Семейное положение, вопрос о прошлых поездках в Египет"
+      ],
+      "stepsScenario": [
+        "0. Войти в аккаунт / зарегистрироваться и пройти CAPTCHA (человек)",
+        "1. Заполнить анкету Tourist e-Visa (паспорт, контакты, принимающий отель, скан паспорта) → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "EG"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: e-Visa онлайн ($25) либо виза по прилёту ($25); в Шарм-эль-Шейхе до 15 дней действует бесплатный Синайский штамп.",
+          "DEFAULT": "Туристическая e-Visa ($25 однократная / $60 мульти) для 70+ стран, минимум за 7 дней до вылета."
+        }
+      }
+    },
+    {
+      "id": "om-evisa",
+      "countryIso2": "OM",
+      "countryNameRu": "Оман",
+      "portalName": "Oman Royal Police e-Visa (ROP)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://evisa.rop.gov.om/",
+      "liveAuditStatus": "UNREACHABLE_BLANK_RENDER",
+      "gate": "Старый Liferay Portal 6.1 / YUI3 отдал HTTP 200, но пустой wrapper в headless-браузере (требует живой Chrome + регистрацию аккаунта)",
+      "uiStack": "Liferay Portal 6.1 + YUI3 / AlloyUI + jQuery UI",
+      "officialFee": "5 OMR (10 дней) / 20 OMR (30 дней); гражданам РФ до 30 дней безвиз",
+      "timing": "За 3–5 рабочих дней до вылета",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile",
+        "bookingDocFile"
+      ],
+      "extraDataRequired": [
+        "Регистрация аккаунта на evisa.rop.gov.om",
+        "Портретное фото + скан паспорта + бронь отеля + обратный билет"
+      ],
+      "stepsScenario": [
+        "0. Регистрация / вход на evisa.rop.gov.om (человек) → Apply for Unsponsored Tourist Visa (26A/26B)",
+        "1. Данные паспорта, файлы (паспорт + фото + бронь) → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "conditionalPassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "CN"
+        ],
+        "exemptPassports": [
+          "OM",
+          "RU",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: с 18 июля 2025 действует взаимный безвиз до 30 дней за въезд (до 90 дней в календарном году) — туристическая e-Visa НЕ требуется.",
+          "DEFAULT": "Для граждан 100+ стран до 14 дней безвиз; для пребывания 15–30 дней нужна e-Visa (26B, 20 OMR)."
+        }
+      }
+    },
+    {
+      "id": "mu-travel",
+      "countryIso2": "MU",
+      "countryNameRu": "Маврикий",
+      "portalName": "Mauritius All-in-One Travel Digital Form",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://safemauritius.govmu.org/",
+      "step1Url": "https://safemauritius.govmu.org/",
+      "liveAuditStatus": "LIVE_EXT_FILLED_6_OF_9_PLUS_1_BLOCKED",
+      "gate": "Полностью открытая 6-шаговая анкета без CAPTCHA и логина на входе",
+      "uiStack": "Angular Material MDC (mat-autocomplete, mat-select, дата DD/MM/YYYY)",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "До вылета (требуют на посадке)",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "departureCountry",
+        "airlineName",
+        "flightNumber",
+        "arrivalDate",
+        "lengthOfStayDays",
+        "departureCity",
+        "purposeOfVisit",
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "hotelName",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Шаг 1: количество дней пребывания (вычисляем сами из дат прилёта/вылета!), первый порт вылета, список стран за 6 месяцев (блокируем красным для человека)",
+        "Шаги 4–6: экстренный контакт, симптомы здоровья, декларация (только человек)"
+      ],
+      "stepsScenario": [
+        "1. Travel information: страна проживания, авиакомпания, рейс (без пробела SU246), дата прилёта, дней пребывания, порт вылета, цель (Tourism); страны за 6 мес — человек",
+        "2. Personal information → 3. Accommodation → 4. Emergency contact → 5. Signs & symptoms → 6. Declaration & QR PDF"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "MU"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 60 дней, но форма All-in-One Travel Form обязательна перед посадкой.",
+          "DEFAULT": "Обязательна для всех иностранных туристов перед вылетом на Маврикий."
+        }
+      }
+    },
+    {
+      "id": "tz-evisa",
+      "countryIso2": "TZ",
+      "countryNameRu": "Танзания / Занзибар",
+      "portalName": "Tanzania Immigration e-Visa",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://visa.immigration.go.tz/",
+      "step1Url": "https://visa.immigration.go.tz/start",
+      "liveAuditStatus": "LIVE_EXT_FILLED_3_OF_5_PLUS_2_BLOCKED",
+      "gate": "Шаг 1 открыт (Email, Passport No, Issue Country) + Security Question/Answer + reCAPTCHA для создания Application ID",
+      "uiStack": "ASP.NET MVC + Bootstrap 4 + Google reCAPTCHA v2",
+      "officialFee": "$50 (обычная туристическая) / $100 (гражданам США)",
+      "timing": "За 7–10 рабочих дней до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "email",
+        "passportNumber",
+        "issuingCountry",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "nationality",
+        "arrivalDate",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile",
+        "bookingDocFile"
+      ],
+      "extraDataRequired": [
+        "Шаг 1: секретный вопрос и ответ (для восстановления черновика) + reCAPTCHA (только человек)",
+        "Далее: портретное фото, скан паспорта, обратный билет, бронь отеля"
+      ],
+      "stepsScenario": [
+        "1. /start: автозаполнение Email, номера паспорта и страны выдачи; Security Question/Answer + reCAPTCHA — человек",
+        "2. Личные данные, паспорт, контакты, маршрут/отель, загрузка фото/скана/билета → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "TZ",
+          "KE",
+          "UG",
+          "RW",
+          "SG",
+          "MY",
+          "HK"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: туристическая виза обязательна ($50 заранее онлайн e-Visa или $50 по прилёту).",
+          "US": "Для граждан США: доступна только многократная туристическая e-Visa ($100).",
+          "DEFAULT": "Туристическая e-Visa ($50) за 7–10 рабочих дней до вылета."
+        }
+      }
+    },
+    {
+      "id": "np-visa",
+      "countryIso2": "NP",
+      "countryNameRu": "Непал",
+      "portalName": "Nepal Online Tourist Visa (Pre-Arrival)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://nepaliport.immigration.gov.np/on-arrival/IO01",
+      "step1Url": "https://nepaliport.immigration.gov.np/on-arrival/IO01",
+      "liveAuditStatus": "LIVE_EXT_FILLED_OPEN_FORM",
+      "gate": "Без CAPTCHA на входе (предоформление визы по прилёту в аэропорту Катманду / погранпереходах)",
+      "uiStack": "Vue 2 + Vuetify (v-select, v-text-field, кастомный выбор даты рождения AD)",
+      "officialFee": "$30 (15 дней) / $50 (30 дней) / $125 (90 дней) — оплата по прилёту",
+      "timing": "В течение 15 дней до прилёта",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "birthDate",
+        "surname",
+        "givenNames",
+        "email",
+        "phone",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Выбор типа визы (Tourist Visa) и языка",
+        "Портретное фото (загружается в форме) и распечатка/скриншот штрихкода"
+      ],
+      "stepsScenario": [
+        "1. /on-arrival/IO01: страна паспорта, тип визы, номер паспорта, ДР (AD) → полная анкета и штрихкод для стойки в Катманду"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "NP",
+          "IN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: виза обязательна ($30 на 15 дн / $50 на 30 дн); онлайн-предзаполнение экономит очередь в аэропорту Катманду.",
+          "DEFAULT": "Онлайн-предзаполнение визы по прилёту для иностранных туристов (кроме граждан Индии)."
+        }
+      }
+    },
+    {
+      "id": "jm-c5",
+      "countryIso2": "JM",
+      "countryNameRu": "Ямайка",
+      "portalName": "Jamaica Electronic C5 Immigration/Customs Form",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://enterjamaica.gov.jm/",
+      "step1Url": "https://enterjamaica.gov.jm/",
+      "liveAuditStatus": "LIVE_EXT_INSPECTED_58_FIELDS",
+      "gate": "На старте всплывает модалка подтверждения email (Email Verification) поверх единой 58-полевой анкеты",
+      "uiStack": "AngularJS + Bootstrap (единая длинная форма на 58 полей, раздельные <select> даты, количество чемоданов)",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа до прилёта",
+      "autoFillCoveragePct": 78,
+      "standardDataUsed": [
+        "surname",
+        "firstName",
+        "middleName",
+        "birthDate",
+        "sex",
+        "residenceAddress",
+        "flightNumber",
+        "lengthOfStayDays",
+        "email"
+      ],
+      "extraDataRequired": [
+        "Подтверждение email в стартовом окне",
+        "Количество мест багажа (Accompanied / Unaccompanied) и таможенная декларация (только человек)"
+      ],
+      "stepsScenario": [
+        "0. Ввести и подтвердить email в модальном окне",
+        "1. Единая форма C5 (58 полей): паспорт, адрес, рейс, дней пребывания; багаж и таможня — вручную"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "JM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 90 дней, но электронная карта C5 обязательна за 72 ч до прилёта.",
+          "DEFAULT": "Обязательная миграционная и таможенная форма C5 для всех прилетающих на Ямайку."
+        }
+      }
+    },
+    {
+      "id": "co-checkmig",
+      "countryIso2": "CO",
+      "countryNameRu": "Колумбия",
+      "portalName": "Colombia Check-Mig",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://apps.migracioncolombia.gov.co/pre-registro/en",
+      "liveAuditStatus": "OPEN_CONSENT_GATE_INSPECTED",
+      "gate": "Стартовый чекбокс согласия на обработку персональных и биометрических данных (только человек) → далее пошаговая форма",
+      "uiStack": "Angular SPA (EN/ES/FR)",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа – 1 час до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "flightNumber",
+        "airlineName",
+        "arrivalDate",
+        "hotelName",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Отметить согласие на обработку данных вручную",
+        "Подтверждение авиакомпании, номера рейса и адреса проживания в Колумбии"
+      ],
+      "stepsScenario": [
+        "0. Принять согласие на обработку данных (человек)",
+        "1. Шаги Check-Mig: транспорт/рейс, личные и паспортные данные, адрес в Колумбии → PDF на email"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 90 дней, но Check-Mig обязателен за 72–1 ч до вылета (проверяют на регистрации).",
+          "DEFAULT": "Обязателен для всех международных авиапассажиров, въезжающих в Колумбию и выезжающих из неё."
+        }
+      }
+    },
+    {
+      "id": "do-eticket",
+      "countryIso2": "DO",
+      "countryNameRu": "Доминикана",
+      "portalName": "Dominican Republic E-Ticket",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://eticket.migracion.gob.do/",
+      "liveAuditStatus": "CLOUDFLARE_BOT_CHECK_ON_ENTRY",
+      "gate": "Cloudflare проверка безопасности на входе (в живом Chrome пользователя проходится в 1 клик)",
+      "uiStack": "React/Next SPA за Cloudflare",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа до прилёта и вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "birthDate",
+        "sex",
+        "nationality",
+        "passportNumber",
+        "residenceAddress",
+        "flightNumber",
+        "airlineName",
+        "arrivalDate",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Пройти Cloudflare в живом Chrome",
+        "Адрес проживания, таможенная и санитарная декларации (человек)"
+      ],
+      "stepsScenario": [
+        "0. Пройти Cloudflare и нажать E-Ticket Application (человек)",
+        "1. Общие данные, миграция, таможня, здоровье → QR-код"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 30/60 дней, но E-Ticket обязателен и на прилёт, и на вылет.",
+          "DEFAULT": "Обязателен для всех пассажиров (въезд и выезд) в Доминиканскую Республику."
+        }
+      }
+    },
+    {
+      "id": "ph-etravel",
+      "countryIso2": "PH",
+      "countryNameRu": "Филиппины",
+      "portalName": "Philippines eTravel (eGovPH)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://etravel.gov.ph/",
+      "liveAuditStatus": "LOGIN_ACCOUNT_REQUIRED",
+      "gate": "Требуется вход/регистрация аккаунта (Sign In / Create Account)",
+      "uiStack": "React + Tailwind SPA",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа до прилёта",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "birthDate",
+        "sex",
+        "nationality",
+        "email",
+        "phone",
+        "flightNumber",
+        "arrivalDate",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Регистрация аккаунта eTravel",
+        "Подтверждение email, рейс и отель на Филиппинах"
+      ],
+      "stepsScenario": [
+        "0. Войти или создать аккаунт eTravel (человек)",
+        "1. Заполнить профиль паспорта и New Travel Declaration → QR-код"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 30 дней, но QR-код eTravel обязателен за 72 ч до прилёта.",
+          "DEFAULT": "Обязателен для всех въезжающих на Филиппины за 72 ч до прилёта."
+        }
+      }
+    },
+    {
+      "id": "kr-earrival",
+      "countryIso2": "KR",
+      "countryNameRu": "Южная Корея",
+      "portalName": "Korea Electronic Arrival Card (e-Arrival)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://www.e-arrivalcard.go.kr/",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Электронная карта въезда (отдельно от K-ETA); подача за 3 дня до прилёта",
+      "uiStack": "Government Java/JS SPA",
+      "officialFee": "$0 (e-Arrival бесплатно; K-ETA отдельно 10 000 KRW)",
+      "timing": "За 3 дня до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress",
+        "hotelPhone"
+      ],
+      "extraDataRequired": [
+        "Почтовый индекс и телефон отеля в Корее",
+        "Проверка нужности K-ETA по гражданству (гражданам РФ с 2022 требуется K-ETA!)"
+      ],
+      "stepsScenario": [
+        "0. Выбрать язык (EN/RU) и согласие с условиями",
+        "1. Паспорт (можно загрузить скан), маршрут и адрес в Корее → подтверждение"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "KR"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: заполняется за 3 дня до прилёта (отдельно от обязательной K-ETA!).",
+          "DEFAULT": "Электронная карта въезда за 3 дня до прилёта для иностранных граждан без K-ETA / визовой регистрации."
+        }
+      }
+    },
+    {
+      "id": "nz-nztd",
+      "countryIso2": "NZ",
+      "countryNameRu": "Новая Зеландия",
+      "portalName": "New Zealand Traveller Declaration (NZTD)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://www.travellerdeclaration.govt.nz/",
+      "liveAuditStatus": "ENTRY_REDIRECT_INSPECTED",
+      "gate": "Редирект на apply.travellerdeclaration.govt.nz (требуется отдельный NZeTA или виза)",
+      "uiStack": "Modern React SPA",
+      "officialFee": "$0 (NZTD бесплатно; NZeTA/виза отдельно)",
+      "timing": "За 24 часа до начала поездки в Новую Зеландию",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "email",
+        "phone",
+        "flightNumber",
+        "arrivalDate"
+      ],
+      "extraDataRequired": [
+        "Строгая биозащита и таможенная декларация (еда, обувь, лекарства — только человек!)"
+      ],
+      "stepsScenario": [
+        "0. Нажать Start your declaration (apply.travellerdeclaration.govt.nz)",
+        "1. Паспорт, рейс, контакты; биозащита/таможня — вручную"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: сначала оформляется виза Новой Зеландии, затем за 24 ч до вылета — декларация NZTD.",
+          "DEFAULT": "Обязательна для всех прибывающих в Новую Зеландию за 24 ч до начала поездки."
+        }
+      }
+    },
+    {
+      "id": "az-asan",
+      "countryIso2": "AZ",
+      "countryNameRu": "Азербайджан",
+      "portalName": "Azerbaijan ASAN Visa",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://evisa.gov.az/en/",
+      "liveAuditStatus": "CLOUDFLARE_BOT_CHECK_ON_ENTRY",
+      "gate": "Cloudflare проверка безопасности на входе (в живом Chrome пользователя проходится в 1 клик)",
+      "uiStack": "Government SPA за Cloudflare",
+      "officialFee": "$20 + $5 сбор (стандарт 3 дня) / $50+ (срочная 3 часа); гражданам РФ до 90 дней безвиз",
+      "timing": "За 3 рабочих дня до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "sex",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Только для не-СНГ/визовых паспортов; скан паспорта JPG + подтверждение email"
+      ],
+      "stepsScenario": [
+        "0. Пройти Cloudflare → выбрать гражданство и тип паспорта",
+        "1. Данные паспорта, скан, адрес в Азербайджане → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "AZ",
+          "RU",
+          "BY",
+          "KZ",
+          "UZ",
+          "KG",
+          "TJ",
+          "GE",
+          "UA",
+          "MD",
+          "TR",
+          "AE",
+          "QA"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 90 дней безвиз — ASAN Visa НЕ требуется.",
+          "DEFAULT": "Для граждан ЕС, США, UK, Японии и др.: e-Visa ASAN ($25 стандарт / $50+ срочная) за 3 рабочих дня."
+        }
+      }
+    },
+    {
+      "id": "mx-sae",
+      "countryIso2": "MX",
+      "countryNameRu": "Мексика",
+      "portalName": "Mexico Electronic Authorization (SAE — INM)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.inm.gob.mx/sae/publico/ru/solicitud.html",
+      "liveAuditStatus": "WAF_GEO_BLOCKED_HEADLESS",
+      "gate": "INM WAF заблокировал headless-запрос ('The URL you requested has been blocked') — открывать в обычном Chrome",
+      "uiStack": "Legacy Government HTML/JS (есть официальный русский интерфейс /ru/)",
+      "officialFee": "$0 (бесплатно для граждан РФ, Украины и Турции при прилёте самолётом)",
+      "timing": "За 1–30 дней до вылета (действует 30 дней на 1 въезд)",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "nationality",
+        "birthCountry",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "purposeOfVisit",
+        "arrivalDate",
+        "lengthOfStayDays"
+      ],
+      "extraDataRequired": [
+        "Действует только при прилёте авиакомпанией-участником системы SAE (проверять перевозчика!)",
+        "Религия, образование, профессия, прошлые поездки в Мексику"
+      ],
+      "stepsScenario": [
+        "1. Открыть /sae/publico/ru/solicitud.html в обычном Chrome → заполнить анкету → сразу скачать PDF с разрешением"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "RU",
+          "UA",
+          "TR"
+        ],
+        "exemptPassports": [
+          "MX",
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: бесплатное электронное разрешение SAE на 1 авиавъезд (либо действующая виза США/Шенген/UK/Канада/Япония).",
+          "DEFAULT": "Система SAE действует только для граждан РФ, Украины и Турции (для ЕС/США/UK въезд безвизовый)."
+        }
+      }
+    },
+    {
+      "id": "la-evisa",
+      "countryIso2": "LA",
+      "countryNameRu": "Лаос",
+      "portalName": "Lao Official eVisa",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://laoevisa.gov.la/apply",
+      "step1Url": "https://laoevisa.gov.la/apply",
+      "liveAuditStatus": "LIVE_EXT_FILLED_STEP1_EMAIL_PIN_GATE_VERIFIED",
+      "gate": "Шаг 1 открыт (Country of Passport, Document Type, Email) + графическая CAPTCHA Verify Code → затем приходит 4-значный PIN-код на указанный Email",
+      "uiStack": "Bootstrap + JSP/PHP (классические <select> и input + 4-digit Email OTP)",
+      "officialFee": "$50 (зависит от гражданства; гражданам РФ до 30 дней безвиз)",
+      "timing": "За 3–5 рабочих дней до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "nationality",
+        "passportType",
+        "email",
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "birthDate",
+        "arrivalDate",
+        "hotelName",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Шаг 1: реальный доступный Email + графическая CAPTCHA Verify Code (человек) → 4-значный PIN-код из письма",
+        "Далее: портретное фото, скан паспорта, пункт въезда, оплата"
+      ],
+      "stepsScenario": [
+        "1. /apply: автозаполнение Country of Passport, Ordinary Passport, реальный Email; Verify Code CAPTCHA — человек",
+        "2. Ввести 4-значный PIN-код подтверждения из письма на email",
+        "3. Личные данные, паспорт, фото/скан, отель → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "LA",
+          "RU",
+          "JP",
+          "KR",
+          "SG",
+          "MY",
+          "TH",
+          "VN",
+          "PH",
+          "ID",
+          "KH",
+          "BN",
+          "MM",
+          "MN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 30 дней безвиз — eVisa НЕ требуется (нужна только на срок свыше 30 дней).",
+          "DEFAULT": "Для граждан ЕС, США, UK, Австралии и др.: туристическая eVisa ($50) за 3–5 рабочих дней."
+        }
+      }
+    },
+    {
+      "id": "uz-evisa",
+      "countryIso2": "UZ",
+      "countryNameRu": "Узбекистан",
+      "portalName": "Uzbekistan Official e-Visa Portal",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://e-visa.gov.uz/application",
+      "step1Url": "https://e-visa.gov.uz/application",
+      "liveAuditStatus": "LIVE_EXT_FILLED_3_OF_4_OPEN_FORM",
+      "gate": "Открытая 6-шаговая анкета (Country → Date → Personal → Photo & Passport → Activation → Payment); динамически подсказывает безвиз по гражданству",
+      "uiStack": "Bootstrap + SPA (нативные <select>)",
+      "officialFee": "$20 (однократная) / $35 (двукратная) / $50 (мульти); гражданам РФ безвиз",
+      "timing": "За 3 рабочих дня до вылета",
+      "autoFillCoveragePct": 88,
+      "standardDataUsed": [
+        "nationality",
+        "passportType",
+        "purposeOfVisit",
+        "arrivalDate",
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Для не-СНГ/визовых паспортов: выбор кратности (Single/Double/Multiple), скан паспорта + портретное фото + подтверждение email"
+      ],
+      "stepsScenario": [
+        "1. Country: гражданство, тип паспорта (Ordinary), кратность, цель (TOURISM)",
+        "2. Date → 3. Personal information → 4. Photo and passport → 5. Email activation → 6. Payment"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "UZ",
+          "RU",
+          "BY",
+          "KZ",
+          "KG",
+          "TJ",
+          "AZ",
+          "AM",
+          "GE",
+          "UA",
+          "MD",
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "TR",
+          "AE"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз — e-Visa НЕ требуется.",
+          "DEFAULT": "Для граждан США, Индии и других визовых стран: e-Visa Узбекистана ($20/$35/$50) за 3 рабочих дня."
+        }
+      }
+    },
+    {
+      "id": "sc-border",
+      "countryIso2": "SC",
+      "countryNameRu": "Сейшелы",
+      "portalName": "Seychelles Electronic Border System (SEBS)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://seychelles.govtas.com/",
+      "liveAuditStatus": "ENTRY_DEVICE_CHOICE_INSPECTED",
+      "gate": "Стартовый выбор My Device / Public Device (сохранение прогресса локально в браузере), далее пошаговая форма Travel Authorization",
+      "uiStack": "Modern SPA (Travizory / govtas.com)",
+      "officialFee": "€10.90 (стандарт 24 ч) / €32.70 (срочно) — обязательно ВСЕМ туристам",
+      "timing": "За 1–30 дней до вылета (минимум за 24 часа)",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "nationality",
+        "email",
+        "phone",
+        "flightNumber",
+        "arrivalDate",
+        "departureDate",
+        "hotelName",
+        "passportScanFile",
+        "bookingDocFile"
+      ],
+      "extraDataRequired": [
+        "Селфи + скан паспорта",
+        "PDF брони отеля на все ночи + обратный авиабилет",
+        "Карта оплаты (€10.90)"
+      ],
+      "stepsScenario": [
+        "0. Выбрать My Device → Travel Authorization",
+        "1. Паспорт, селфи, контакты, рейс, бронь отеля, таможня/здоровье (человек) → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "SC"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 30 дней, но платная Travel Authorization (€10.90) обязательна до вылета.",
+          "DEFAULT": "Обязательная платная Travel Authorization (€10.90) для всех иностранных туристов на Сейшелы."
+        }
+      }
+    },
+    {
+      "id": "sa-evisa",
+      "countryIso2": "SA",
+      "countryNameRu": "Саудовская Аравия",
+      "portalName": "Visit Saudi eVisa (ksavisa.sa / visitsaudi.com)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://visa.visitsaudi.com/",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Регистрация / вход в личный кабинет Visit Saudi перед анкетой",
+      "uiStack": "Modern SPA",
+      "officialFee": "~$107–$130 (включая обязательную медстраховку; годовая мульти на 90 дней)",
+      "timing": "Онлайн за 1–3 дня до вылета (обычно одобряют за минуты)",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "birthPlace",
+        "sex",
+        "issueDate",
+        "expiryDate",
+        "maritalStatus",
+        "occupation",
+        "residenceAddress",
+        "email",
+        "phone",
+        "arrivalDate",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Личный аккаунт + портретное фото 200×200",
+        "Семейное положение, профессия, адрес проживания и отель в КСА"
+      ],
+      "stepsScenario": [
+        "0. Войти в аккаунт visa.visitsaudi.com (человек)",
+        "1. Паспорт, фото, личные данные, страховка, оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "CN",
+          "KZ",
+          "UZ",
+          "AZ",
+          "GE",
+          "TR",
+          "UA",
+          "SG",
+          "MY",
+          "TH",
+          "BN"
+        ],
+        "exemptPassports": [
+          "SA",
+          "RU",
+          "AE",
+          "QA",
+          "KW",
+          "BH",
+          "OM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: с 11 мая 2026 действует взаимный безвиз до 90 дней в календарном году — туристическая e-Visa НЕ требуется (для хаджа нужна спецвиза).",
+          "DEFAULT": "Туристическая мульти-eVisa на 1 год (до 90 дней пребывания) для граждан 60+ стран."
+        }
+      }
+    },
+    {
+      "id": "ru-evisa",
+      "countryIso2": "RU",
+      "countryNameRu": "Россия (Единая e-Visa МИД РФ)",
+      "portalName": "Russia Unified Electronic Visa (evisa.kdmid.ru)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://evisa.kdmid.ru/",
+      "liveAuditStatus": "CONSENT_CHECKBOXES_BLOCKED_3_OF_4",
+      "gate": "3 обязательных чекбокса условий на старте (блокируются красным) → регистрация/вход по email",
+      "uiStack": "Government SPA (EN/RU)",
+      "officialFee": "~$52 (для граждан 64 стран: ЕС, Китай, Индия, Турция, Иран, Саудия и др.)",
+      "timing": "Не ранее чем за 86 дней и не позднее чем за 4 дня до въезда",
+      "autoFillCoveragePct": 75,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "birthPlace",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "maritalStatus",
+        "fatherName",
+        "motherName",
+        "employerName",
+        "occupation",
+        "residenceAddress",
+        "email",
+        "phone",
+        "arrivalDate",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Портретное фото + скан паспорта",
+        "ФИО родителей, работодатель, семейное положение, посещённые страны, полис ДМС"
+      ],
+      "stepsScenario": [
+        "0. Отметить 3 чекбокса согласия на evisa.kdmid.ru и войти по email (человек)",
+        "1. Подробная визовая анкета + загрузка фото/скана → оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "CN",
+          "IN",
+          "TR",
+          "JP",
+          "SA",
+          "BH",
+          "KW",
+          "OM",
+          "SG",
+          "MY",
+          "ID",
+          "VN",
+          "PH",
+          "MX",
+          "IR"
+        ],
+        "exemptPassports": [
+          "RU",
+          "BY",
+          "KZ",
+          "UZ",
+          "KG",
+          "TJ",
+          "AM",
+          "AZ",
+          "MD",
+          "AE",
+          "QA",
+          "TH",
+          "KR",
+          "RS",
+          "IL"
+        ],
+        "notesByPassport": {
+          "RU": "Гражданам РФ российская e-Visa не требуется.",
+          "DEFAULT": "Единая электронная виза МИД РФ (~$52) для граждан 64 стран (ЕС, Китай, Индия, Турция, Япония и др.)."
+        }
+      }
+    },
+    {
+      "id": "bm-arrival",
+      "countryIso2": "BM",
+      "countryNameRu": "Бермуды",
+      "portalName": "Bermuda Arrival Card",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://www.bermudaarrivalcard.com/",
+      "step1Url": "https://www.bermudaarrivalcard.com/",
+      "liveAuditStatus": "LIVE_EXT_FILLED_17_OF_29_WITH_COMBODATE",
+      "gate": "Открытая единая форма (29 полей, пассажирам круизов не требуется) + CAPTCHA внизу",
+      "uiStack": "Bootstrap + Select2 v3 + combodate (<select> Month/Day/Year с пустым option[0]) + Google Places адрес",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "До прилёта самолётом",
+      "autoFillCoveragePct": 82,
+      "standardDataUsed": [
+        "firstName",
+        "middleName",
+        "surname",
+        "sex",
+        "nationality",
+        "passportNumber",
+        "expiryDate",
+        "email",
+        "birthDate",
+        "arrivalDate",
+        "residenceAddress",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Middle Initial — строго 1 символ (обрезаем по maxLength!)",
+        "Способ прибытия (Arrival Method) и адрес проживания на Бермудах"
+      ],
+      "stepsScenario": [
+        "1. Единая форма: ФИО, пол (Male/Female), паспорт, 3 combodate-даты, контакты, адрес → CAPTCHA и отправка (человек)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "BM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: нужна виза Великобритании/США/Канады (мульти); при прилёте самолётом заполняется Bermuda Arrival Card.",
+          "DEFAULT": "Обязательна для всех авиапассажиров (круизным пассажирам не требуется)."
+        }
+      }
+    },
+    {
+      "id": "aw-edcard",
+      "countryIso2": "AW",
+      "countryNameRu": "Аруба",
+      "portalName": "Aruba Online ED-Card",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://edcardaruba.aw/welcome",
+      "step1Url": "https://edcardaruba.aw/form",
+      "liveAuditStatus": "LIVE_EXT_STEP1_FILLED",
+      "gate": "7-шаговый аккордеон (Start → Passport → Arrival → Departure → Personal → Trip → Contact → Review); подача строго за 7 дней до прилёта",
+      "uiStack": "Angular SPA (48 полей в пошаговом аккордеоне)",
+      "officialFee": "$20 Sustainability Fee (онлайн-сбор)",
+      "timing": "Строго за 7 дней до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "arrivalDate",
+        "departureDate",
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "phone",
+        "flightNumber",
+        "airlineName",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Вопрос 'Are you a resident of Aruba?' (No для туристов)",
+        "Оплата $20 Sustainability Fee картой в конце"
+      ],
+      "stepsScenario": [
+        "1. Start: дата прилёта (в пределах 7 дней) + резидентство (No)",
+        "2. Passport → Arrival → Departure → Personal → Trip → Contact → Review & Payment"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "AW"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: нужна карибская виза Нидерландов (или мульти-Шенген/США/Канада/UK); ED-Card + сбор $20 обязательны за 7 дней.",
+          "DEFAULT": "Обязательная ED-Card и сбор $20 для всех туристов за 7 дней до прилёта на Арубу."
+        }
+      }
+    },
+    {
+      "id": "cw-dicard",
+      "countryIso2": "CW",
+      "countryNameRu": "Кюрасао",
+      "portalName": "Curaçao Digital Immigration Card (DI-Card)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://dicardcuracao.com/dicard",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Обязательная цифровая карта въезда для всех иностранных туристов",
+      "uiStack": "Modern SPA",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 7 дней до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "arrivalDate",
+        "departureDate",
+        "flightNumber",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Номер рейса и название отеля на Кюрасао"
+      ],
+      "stepsScenario": [
+        "0. Нажать LET'S START → выбрать паспорт/рейс → заполнить анкету"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "CW"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: нужна карибская виза Нидерландов (или мульти-Шенген/США/Канада/UK); DI-Card обязательна за 7 дней.",
+          "DEFAULT": "Обязательная цифровая карта DI-Card для всех иностранных туристов за 7 дней до прилёта."
+        }
+      }
+    },
+    {
+      "id": "bb-travel",
+      "countryIso2": "BB",
+      "countryNameRu": "Барбадос",
+      "portalName": "Barbados Online Immigration & Customs Form",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://www.travelform.gov.bb/en",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Официальная онлайн-анкета иммиграции и таможни (до 72 ч до прилёта)",
+      "uiStack": "Modern SPA",
+      "officialFee": "$0 (бесплатно)",
+      "timing": "За 72 часа до прилёта",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "email",
+        "arrivalDate",
+        "flightNumber",
+        "hotelName",
+        "hotelAddress"
+      ],
+      "extraDataRequired": [
+        "Таможенная декларация в конце формы (только человек)"
+      ],
+      "stepsScenario": [
+        "0. Открыть travelform.gov.bb/en → Start New Form → паспорт, рейс, жильё, таможня (человек)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "BB"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 28 дней безвиз, но онлайн-анкета иммиграции и таможни обязательна за 72 ч до прилёта.",
+          "DEFAULT": "Обязательна для всех прибывающих на Барбадос за 72 ч до прилёта."
+        }
+      }
+    },
+    {
+      "id": "cv-ease",
+      "countryIso2": "CV",
+      "countryNameRu": "Кабо-Верде",
+      "portalName": "Cape Verde EASE Pre-Registration",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.ease.gov.cv/",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Обязательная предрегистрация и оплата аэропортового сбора TSA",
+      "uiStack": "Government Web Portal",
+      "officialFee": "3400 CVE (~€31) Airport Security Tax (TSA)",
+      "timing": "Минимум за 5 дней до вылета",
+      "autoFillCoveragePct": 82,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "arrivalDate",
+        "departureDate",
+        "flightNumber",
+        "hotelName"
+      ],
+      "extraDataRequired": [
+        "Оплата сбора TSA онлайн картой (~€31)"
+      ],
+      "stepsScenario": [
+        "0. New Registration → паспорт, даты, рейс, отель → оплата TSA"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "CV"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 60 дней безвиз, но предрегистрация EASE и сбор TSA (~€31) обязательны минимум за 5 дней.",
+          "DEFAULT": "Обязательная предрегистрация EASE и аэропортовый сбор TSA (~€31) для иностранных туристов."
+        }
+      }
+    },
+    {
+      "id": "ge-evisa",
+      "countryIso2": "GE",
+      "countryNameRu": "Грузия",
+      "portalName": "Georgia Official e-Visa Portal",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://www.evisa.gov.ge/GeoVisa/en/VisaApp",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Для визовых паспортов (гражданам РФ/ЕС/США до 365 дней безвиз)",
+      "uiStack": "ASP.NET / SPA",
+      "officialFee": "$20 + 2% сбор",
+      "timing": "За 5 рабочих дней до вылета",
+      "autoFillCoveragePct": 82,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "arrivalDate",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Медстраховка + бронь отеля + подтверждение средств (для визовых паспортов)"
+      ],
+      "stepsScenario": [
+        "0. Выбрать гражданство и тип паспорта → подтвердить email → анкета и оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "GE",
+          "RU",
+          "BY",
+          "KZ",
+          "UZ",
+          "KG",
+          "TJ",
+          "AM",
+          "AZ",
+          "UA",
+          "MD",
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "TR",
+          "AE",
+          "SA",
+          "IL"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: до 365 дней безвиз — e-Visa Грузии НЕ требуется.",
+          "DEFAULT": "Для граждан Индии, Египта, Филиппин и др. визовых стран: e-Visa Грузии ($20 + 2%) за 5 рабочих дней."
+        }
+      }
+    },
+    {
+      "id": "jo-evisa",
+      "countryIso2": "JO",
+      "countryNameRu": "Иордания",
+      "portalName": "Jordan MOI e-Visa",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://eservices.moi.gov.jo/",
+      "liveAuditStatus": "LOGIN_ACCOUNT_REQUIRED",
+      "gate": "Обязательная регистрация/вход на портале МВД Иордании (eservices.moi.gov.jo)",
+      "uiStack": "Java Enterprise / JSF (EN/AR)",
+      "officialFee": "40 JOD (~$56) или бесплатно при покупке Jordan Pass (от 3 ночей)",
+      "timing": "За 3–7 дней до вылета",
+      "autoFillCoveragePct": 78,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "arrivalDate",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Аккаунт МВД Иордании",
+        "Рекомендуется проверить Jordan Pass (включает визу + Петру)"
+      ],
+      "stepsScenario": [
+        "0. Войти/зарегистрироваться на eservices.moi.gov.jo (человек) → Tourist Visa → анкета"
+      ],
+      "citizenshipPolicy": {
+        "mode": "visa_required_only",
+        "exemptPassports": [
+          "JO",
+          "RU",
+          "TR",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH",
+          "OM",
+          "LB",
+          "EG"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: с 13 декабря 2025 действует взаимный безвиз до 30 дней за въезд (до 90 дней в год) — виза и портал e-Visa НЕ требуются.",
+          "DEFAULT": "Туристическая виза 40 JOD (~$56) через портал МВД Иордании или бесплатно в составе Jordan Pass (от 3 ночей)."
+        }
+      }
+    },
+    {
+      "id": "kw-evisa",
+      "countryIso2": "KW",
+      "countryNameRu": "Кувейт",
+      "portalName": "Kuwait MOI e-Visa",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://evisa.moi.gov.kw/evisa/home_e.do",
+      "liveAuditStatus": "ENTRY_LANDING_INSPECTED",
+      "gate": "Официальный портал МВД Кувейта (53+ страны, включая ЕС/США/РФ с резидентством GCC)",
+      "uiStack": "Java Struts (.do)",
+      "officialFee": "3 KWD (~$10)",
+      "timing": "За 3–5 рабочих дней до вылета",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "sex",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Скан паспорта + бронь отеля в Кувейте"
+      ],
+      "stepsScenario": [
+        "0. Нажать Tourist e-Visa → проверка гражданства → анкета и оплата 3 KWD"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "TR",
+          "GE",
+          "SG",
+          "MY",
+          "VN",
+          "KH",
+          "LA",
+          "BT"
+        ],
+        "exemptPassports": [
+          "KW",
+          "AE",
+          "SA",
+          "QA",
+          "BH",
+          "OM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: онлайн e-Visa доступна только при наличии действующего резидентства стран GCC (ОАЭ/Катар/Саудия и др.), иначе виза через посольство/отель.",
+          "DEFAULT": "Туристическая e-Visa Кувейта (3 KWD, ~$10) для граждан 53+ стран."
+        }
+      }
+    },
+    {
+      "id": "us-esta",
+      "countryIso2": "US",
+      "countryNameRu": "США",
+      "portalName": "U.S. ESTA (Electronic System for Travel Authorization)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://esta.cbp.dhs.gov/",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "Только для граждан стран Visa Waiver Program (ЕС, UK, Япония, Корея, Австралия и др.; для граждан РФ требуется виза B1/B2)",
+      "uiStack": "Official U.S. CBP SPA (многошаговый мастер + загрузка скана паспорта + селфи)",
+      "officialFee": "$40.62 (базовая ставка $40 + индексация на esta.cbp.dhs.gov; берегись посредников!)",
+      "timing": "Минимум за 72 часа до вылета (действует 2 года)",
+      "autoFillCoveragePct": 75,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "birthDate",
+        "birthPlace",
+        "birthCountry",
+        "sex",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "residenceAddress",
+        "fatherName",
+        "motherName",
+        "employerName",
+        "hotelName",
+        "hotelAddress",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "ФИО родителей (оба родителя)",
+        "Данные работодателя (название, адрес, телефон)",
+        "Экстренный контакт + точка контакта в США (отель)",
+        "9 юридических/иммиграционных вопросов безопасности (только человек)",
+        "Опционально аккаунты соцсетей"
+      ],
+      "stepsScenario": [
+        "1. Загрузка паспорта и селфи → 2. Личные данные и родители → 3. Поездка и контакты в США → 4. Вопросы безопасности (человек) → 5. Проверка и оплата $21"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "SG",
+          "TW",
+          "IL",
+          "QA",
+          "CL",
+          "CH",
+          "NO",
+          "IS"
+        ],
+        "exemptPassports": [
+          "US",
+          "CA",
+          "BM"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: программа ESTA НЕДОСТУПНА — требуется туристическая виза США B1/B2 через консульство.",
+          "DEFAULT": "Обязательна для граждан стран Visa Waiver Program ($40.62 на официальном сайте CBP — сбор повышен с $21; берегись посредников!)."
+        }
+      }
+    },
+    {
+      "id": "ca-eta",
+      "countryIso2": "CA",
+      "countryNameRu": "Канада",
+      "portalName": "Canada Electronic Travel Authorization (eTA)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/apply.html",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "Для безвизовых авиапассажиров (ЕС, UK, Австралия, Япония и др.; для граждан РФ требуется виза TRV)",
+      "uiStack": "IRCC Web Portal (динамические поля по гражданству)",
+      "officialFee": "7 CAD (~$5)",
+      "timing": "До бронирования/вылета (одобряют за минуты, действует 5 лет)",
+      "autoFillCoveragePct": 82,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "sex",
+        "birthCountry",
+        "birthPlace",
+        "issueDate",
+        "expiryDate",
+        "maritalStatus",
+        "occupation",
+        "employerName",
+        "email",
+        "residenceAddress"
+      ],
+      "extraDataRequired": [
+        "Семейное положение, место работы и должность, сумма доступных средств на поездку",
+        "4 вопроса безопасности/здоровья (только человек)"
+      ],
+      "stepsScenario": [
+        "1. Паспорт и гражданство → 2. Личные данные, работа, адрес → 3. Вопросы безопасности и согласие (человек) → 4. Оплата 7 CAD"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "SG",
+          "TW",
+          "IL",
+          "AE",
+          "CH",
+          "NO",
+          "IS",
+          "CL",
+          "MX"
+        ],
+        "exemptPassports": [
+          "CA",
+          "US"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: eTA НЕДОСТУПНА — требуется туристическая виза Канады (Visitor Visa / TRV).",
+          "DEFAULT": "Обязательна при авиаперелёте в Канаду для граждан безвизовых стран (7 CAD)."
+        }
+      }
+    },
+    {
+      "id": "gb-eta",
+      "countryIso2": "GB",
+      "countryNameRu": "Великобритания",
+      "portalName": "UK Electronic Travel Authorisation (ETA)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "Обязательна с 2025 года для граждан США, ЕС, Канады, Австралии и др. (гражданам РФ требуется Standard Visitor Visa); быстрее через приложение UK ETA с NFC",
+      "uiStack": "GOV.UK Web / Mobile NFC App",
+      "officialFee": "£20 (с 8 апреля 2026; действует 2 года)",
+      "timing": "За 3 рабочих дня до вылета",
+      "autoFillCoveragePct": 80,
+      "standardDataUsed": [
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "birthDate",
+        "nationality",
+        "email",
+        "residenceAddress",
+        "occupation",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Фото лица / скан паспорта",
+        "Вопросы о судимостях и иммиграционных нарушениях (только человек)"
+      ],
+      "stepsScenario": [
+        "1. Email + OTP → 2. Скан паспорта и фото лица → 3. Адрес, работа, вопросы безопасности (человек) → 4. Оплата £16"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "KR",
+          "SG",
+          "TW",
+          "IL",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH",
+          "OM",
+          "CH",
+          "NO",
+          "IS",
+          "MX",
+          "BR",
+          "AR",
+          "CL"
+        ],
+        "exemptPassports": [
+          "GB",
+          "IE"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: UK ETA НЕДОСТУПНА — требуется Standard Visitor Visa Великобритании.",
+          "DEFAULT": "Обязательна для граждан США, ЕС, Канады, Австралии и др. (£20 с 8 апреля 2026 года, действует 2 года)."
+        }
+      }
+    },
+    {
+      "id": "au-eta",
+      "countryIso2": "AU",
+      "countryNameRu": "Австралия",
+      "portalName": "Australia ETA (601) / eVisitor (651) / Visitor (600)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://immi.homeaffairs.gov.au/",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "ETA (601) оформляется через мобильное приложение AustralianETA с NFC; eVisitor (651) и Subclass 600 (для граждан РФ) — через ImmiAccount",
+      "uiStack": "ImmiAccount Portal / AustralianETA Mobile App",
+      "officialFee": "20 AUD (ETA 601) / $0 (eVisitor 651 для ЕС) / ~195 AUD (Subclass 600)",
+      "timing": "За 2–4 недели до вылета (Subclass 600)",
+      "autoFillCoveragePct": 70,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "birthPlace",
+        "birthCountry",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "maritalStatus",
+        "email",
+        "phone",
+        "residenceAddress",
+        "occupation",
+        "employerName",
+        "arrivalDate",
+        "departureDate",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Личный ImmiAccount",
+        "Для Subclass 600: выписка со счёта, справка с работы, маршрут, список членов семьи и прошлых поездок"
+      ],
+      "stepsScenario": [
+        "0. Войти в ImmiAccount (человек) → New application → Visitor → eVisitor (651) или Visitor Visa (600)",
+        "1. Многошаговая анкета (паспорт, контакты, семья, работа, финансы, здоровье/характер вручную) → документы и оплата"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "JP",
+          "KR",
+          "SG",
+          "MY",
+          "TW",
+          "HK",
+          "BN",
+          "CH",
+          "NO",
+          "IS"
+        ],
+        "exemptPassports": [
+          "AU",
+          "NZ"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: ETA (601) и eVisitor (651) недоступны — подаётся Visitor Visa (Subclass 600) через ImmiAccount (~195 AUD).",
+          "EU": "Для граждан ЕС и UK: бесплатный eVisitor (651) через ImmiAccount.",
+          "DEFAULT": "Для США/Канады/Японии/Кореи/Сингапура: ETA (601, 20 AUD) через приложение AustralianETA."
+        }
+      }
+    },
+    {
+      "id": "kr-keta",
+      "countryIso2": "KR",
+      "countryNameRu": "Южная Корея (K-ETA)",
+      "portalName": "Korea Electronic Travel Authorization (K-ETA)",
+      "visaCategory": "tourist_eta",
+      "officialUrl": "https://www.k-eta.go.kr/portal/apply/index.do",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "Обязательна до вылета для граждан РФ и части безвизовых стран (в дополнение к e-Arrival Card)",
+      "uiStack": "Official MOJ Korea Portal (EN/RU/KR)",
+      "officialFee": "10 000 KRW (~$7–$8; действует 3 года)",
+      "timing": "Минимум за 72 часа до вылета",
+      "autoFillCoveragePct": 85,
+      "standardDataUsed": [
+        "nationality",
+        "passportNumber",
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "expiryDate",
+        "email",
+        "phone",
+        "purposeOfVisit",
+        "hotelAddress",
+        "hotelPhone",
+        "occupation",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Портретное фото JPG (<100 КБ!) + скан паспорта",
+        "Почтовый индекс отеля в Корее (поиск по индексу)",
+        "Вопросы о прошлых визитах, инфекциях и судимостях (только человек)"
+      ],
+      "stepsScenario": [
+        "1. Согласия (человек) → 2. Email → 3. Паспорт + OCR → 4. Адрес отеля, работа, фото <100КБ, вопросы безопасности (человек) → 5. Оплата 10 000 KRW"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "RU",
+          "KZ",
+          "TH",
+          "MY",
+          "BR",
+          "MX",
+          "ZA",
+          "TR",
+          "AE",
+          "SA",
+          "QA",
+          "KW",
+          "BH",
+          "OM",
+          "CL",
+          "CO",
+          "AR",
+          "PE",
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "SG",
+          "TW"
+        ],
+        "conditionalPassports": [
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "JP",
+          "SG",
+          "TW"
+        ],
+        "exemptPassports": [
+          "KR"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: K-ETA (10 000 KRW) ОБЯЗАТЕЛЬНА до вылета (временное освобождение на паспорт РФ не распространяется!).",
+          "DEFAULT": "Для ряда стран (США, ЕС, UK, Япония, Австралия и др.) действует временное освобождение от K-ETA — проверяй актуальный статус на k-eta.go.kr."
+        }
+      }
+    },
+    {
+      "id": "jp-evisa",
+      "countryIso2": "JP",
+      "countryNameRu": "Япония",
+      "portalName": "Japan eVISA System (MOFA)",
+      "visaCategory": "tourist_evisa",
+      "officialUrl": "https://www.evisa.mofa.go.jp/index",
+      "liveAuditStatus": "CATALOG_VERIFIED_OFFICIAL",
+      "gate": "Доступна для резидентов ряда стран (США, Канада, UK, ОАЭ, Саудия, Бразилия, Тайвань, Гонконг и др.; из РФ — подача в консульство/ВЦ)",
+      "uiStack": "MOFA Japan SPA (регистрация аккаунта + Email OTP)",
+      "officialFee": "~3 000 JPY (зависит от гражданства; для граждан РФ консульский сбор $0)",
+      "timing": "За 2–3 недели до вылета",
+      "autoFillCoveragePct": 75,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "sex",
+        "birthDate",
+        "birthPlace",
+        "nationality",
+        "passportNumber",
+        "issueDate",
+        "expiryDate",
+        "maritalStatus",
+        "occupation",
+        "employerName",
+        "email",
+        "phone",
+        "residenceAddress",
+        "arrivalDate",
+        "departureDate",
+        "flightNumber",
+        "hotelName",
+        "hotelAddress",
+        "hotelPhone",
+        "passportScanFile"
+      ],
+      "extraDataRequired": [
+        "Регистрация аккаунта MOFA + подтверждение резидентства",
+        "Подробный план поездки по дням (Schedule of Stay), бронь отелей, авиабилеты, выписка со счёта"
+      ],
+      "stepsScenario": [
+        "0. Войти в аккаунт evisa.mofa.go.jp (человек)",
+        "1. Анкета + загрузка PDF (паспорт, фото, маршрут, выписка, резидентство)"
+      ],
+      "citizenshipPolicy": {
+        "mode": "eligible_only",
+        "eligiblePassports": [
+          "CN",
+          "IN",
+          "PH",
+          "ID",
+          "VN",
+          "KH",
+          "MN",
+          "ZA",
+          "SA",
+          "KZ",
+          "UZ"
+        ],
+        "conditionalPassports": [
+          "RU"
+        ],
+        "exemptPassports": [
+          "JP",
+          "EU",
+          "DE",
+          "FR",
+          "ES",
+          "IT",
+          "GB",
+          "US",
+          "CA",
+          "AU",
+          "NZ",
+          "KR",
+          "SG",
+          "TW",
+          "MY",
+          "TH",
+          "AE",
+          "BR",
+          "MX",
+          "TR"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: если живёшь в РФ — виза через консульство/ВЦ; онлайн Japan eVISA доступна гражданам РФ с ВНЖ/резидентством в ОАЭ, США, UK, Канаде, Австралии, Сингапуре и др. стран из списка MOFA.",
+          "US": "Для граждан США: туристический въезд в Японию безвизовый до 90 дней — eVISA не требуется.",
+          "EU": "Для граждан ЕС: туристический въезд в Японию безвизовый до 90 дней — eVISA не требуется.",
+          "GB": "Для граждан UK: туристический въезд в Японию безвизовый до 90 дней — eVISA не требуется.",
+          "DEFAULT": "Japan eVISA доступна для визовых граждан (Китай, Индия и др.), а также резидентов стран из списка MOFA."
+        }
+      }
+    },
+    {
+      "id": "in-earrival",
+      "countryIso2": "IN",
+      "countryNameRu": "Индия",
+      "portalName": "India e-Arrival Card (Bureau of Immigration)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://indianvisaonline.gov.in/earrival/",
+      "step1Url": "https://indianvisaonline.gov.in/earrival/",
+      "liveAuditStatus": "LIVE_FULL_FORM_FILLED_TO_CAPTCHA",
+      "gate": "Единая 1-страничная React-анкета (заполняется за 72 часа до прилёта в Индию); в конце CAPTCHA и кнопка Submit",
+      "uiStack": "React SPA (select + react-datepicker + react-select для стран за 6 дней + каскад State → District)",
+      "officialFee": "$0 (бесплатно; это карта прибытия, не заменяет e-Visa)",
+      "timing": "За 72 часа до прилёта",
+      "autoFillCoveragePct": 90,
+      "standardDataUsed": [
+        "fullName",
+        "nationality",
+        "passportNumber",
+        "purposeOfVisit",
+        "arrivalDate",
+        "hotelAddress",
+        "hotelProvince",
+        "email",
+        "phoneCountryCode",
+        "phoneLocalNumber",
+        "emergencyPhone"
+      ],
+      "extraDataRequired": [
+        "Страны, посещённые за последние 6 дней до прилёта (react-select)",
+        "Штат и округ пребывания в Индии (State → District) и экстренный контакт",
+        "Текстовая CAPTCHA в конце формы (только человек)"
+      ],
+      "stepsScenario": [
+        "1. Открыть официальную страницу indianvisaonline.gov.in/earrival/ (за 72 часа до вылета)",
+        "2. Заполнить единую форму: ФИО, гражданство, номер паспорта, цель (TOURIST), дату прилёта, отель, штат/округ, email, телефон и экстренный контакт",
+        "3. Ввести CAPTCHA, отметить подтверждение и нажать Submit (человек) — сохранить подтверждение прибытия"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "IN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: бесплатная цифровая карта прибытия за 72 часа до прилёта в дополнение к визе (e-Visa / бумажная виза).",
+          "US": "Для граждан США: бесплатная карта e-Arrival за 72 часа до прилёта (отдельно от Indian e-Visa).",
+          "EU": "Для граждан ЕС: бесплатная карта e-Arrival за 72 часа до прилёта (отдельно от Indian e-Visa).",
+          "DEFAULT": "Бесплатная цифровая карта прибытия для всех иностранных туристов и держателей OCI за 72 часа до прилёта в Индию (не заменяет визу)."
+        }
+      }
+    },
+    {
+      "id": "vn-prearrival",
+      "countryIso2": "VN",
+      "countryNameRu": "Вьетнам",
+      "portalName": "Vietnam Pre-Arrival Information (Immigration Department)",
+      "visaCategory": "tourist_arrival_card",
+      "officialUrl": "https://prearrival.immigration.gov.vn/",
+      "step1Url": "https://prearrival.immigration.gov.vn/apps/submit-document",
+      "liveAuditStatus": "LIVE_ALL_3_OF_3_STEPS_VERIFIED_TO_REVIEW_SUBMIT",
+      "gate": "Официальная предварительная декларация въезда от Иммиграционного департамента Вьетнама; перед формой стоит CAPTCHA Verification (без регистрации)",
+      "uiStack": "React + MUI Autocomplete SPA (CAPTCHA → Skip scan → Nationality → 1. Passenger → 2. Trip → 3. Review & Submit → 4. Result QR)",
+      "officialFee": "$0 (бесплатно; рекомендуется Иммиграционным департаментом Вьетнама)",
+      "timing": "Заранее до прилёта во Вьетнам",
+      "autoFillCoveragePct": 95,
+      "standardDataUsed": [
+        "surname",
+        "givenNames",
+        "passportNumber",
+        "nationality",
+        "birthDate",
+        "sex",
+        "arrivalDate",
+        "flightNumber",
+        "hotelAddress",
+        "email"
+      ],
+      "extraDataRequired": [
+        "Пройти CAPTCHA Verification на старте (только человек)",
+        "Шаг 1: Passport Type «P - Popular Passport»; для граждан РФ безвиз 45 дней — выбрать Visa Type «Unilateral exemption»",
+        "Шаг 2: Purpose of Travel «Travel» (туризм); если рейса/отеля нет в выпадающем списке — выбрать «Other» и ввести вручную; 2-уровневый адрес Province → Ward"
+      ],
+      "stepsScenario": [
+        "1. Открыть prearrival.immigration.gov.vn → «Create & Submit Pre-arrival Information» → пройти CAPTCHA → «Skip scan» → выбрать гражданство",
+        "2. Шаг 1 (Passenger Information): дата прилёта, P - Popular Passport, ФИО, пол, ДР, телефон, email, Visa Type (Unilateral exemption для РФ)",
+        "3. Шаг 2 (Trip Information): страна вылета, цель «Travel», рейс (или Other → номер рейса), аэропорт (Border Gate), Hotel → Province / Ward → адрес, дата выезда",
+        "4. Шаг 3 (Review & Submit): проверить сводку, поставить галочку подтверждения и отправить (человек) → Шаг 4 QR-код"
+      ],
+      "citizenshipPolicy": {
+        "mode": "all_foreigners",
+        "exemptPassports": [
+          "VN"
+        ],
+        "notesByPassport": {
+          "RU": "Для граждан РФ: безвиз до 45 дней, но Иммиграционный департамент Вьетнама рекомендует заранее заполнить бесплатную форму на prearrival.immigration.gov.vn для быстрого прохождения границы.",
+          "EU": "Для граждан ЕС: рекомендуется бесплатная предварительная декларация на prearrival.immigration.gov.vn для ускорения паспортного контроля.",
+          "US": "Для граждан США: рекомендуется бесплатная предварительная декларация на prearrival.immigration.gov.vn в дополнение к e-Visa.",
+          "DEFAULT": "Бесплатная предварительная декларация прибытия от Immigration Department Вьетнама (ускоряет контроль; не заменяет e-Visa, если виза требуется)."
+        }
+      }
+    }
+  ],
+  "updatedAt": "2026-12-15"
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://backpack-travel.github.io/evisa-autofill-helper/sitemap.xml

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "eVisa Autofill Helper — backpack.travel"
+  },
+  "extDesc": {
+    "message": "브라우저에서 여권을 로컬 스캔해 전자비자 및 입국신고서 작성을 돕습니다. 제출 전 모든 항목을 직접 확인하세요."
+  },
+  "actionTitle": {
+    "message": "eVisa Autofill Helper — backpack.travel"
+  }
+}

@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>eVisa Autofill Helper by backpack.travel — Open-Source Visa &amp; Arrival Card Assistant</title>
+  <meta name="description" content="Free open-source browser extension for Chrome, Edge, Opera, and Firefox by backpack.travel. Prefill official e-Visa and digital arrival card forms across 48 countries locally in your browser. Works for citizens of 190+ countries in 14 languages." />
+  <link rel="canonical" href="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <link rel="icon" type="image/png" href="assets/store-icon-128x128.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="eVisa Autofill Helper by backpack.travel" />
+  <meta property="og:description" content="Open-source browser extension to prefill official e-Visa &amp; arrival cards across 48 countries locally in your browser. Built by backpack.travel." />
+  <meta property="og:url" content="https://backpack-travel.github.io/evisa-autofill-helper/" />
+  <meta property="og:image" content="https://backpack-travel.github.io/evisa-autofill-helper/assets/screenshot-1-autofill-1280x800.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "eVisa Autofill Helper by backpack.travel",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Edge, Opera, Firefox",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://backpack-travel.github.io/evisa-autofill-helper/",
+    "author": {
+      "@type": "Organization",
+      "name": "backpack.travel",
+      "url": "https://backpack.travel/"
+    }
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; background: #f8fafc; line-height: 1.6; }
+    h1, h2, h3, .h-font { font-family: 'Montserrat', 'Inter', sans-serif; letter-spacing: -0.02em; }
+    a { color: #0284c7; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header { background: #052539; border-bottom: 1px solid rgba(56,189,248,0.22); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .nav-brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; font-weight: 500; }
+    .nav-links a { color: #bae6fd; }
+    .nav-links a:hover { color: #fff; }
+    .hero { background: linear-gradient(135deg, #041c2c 0%, #082f49 52%, #0369a1 100%); color: #fff; padding: 64px 0 56px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; background: rgba(56,189,248,0.16); border: 1px solid rgba(125,211,252,0.4); font-size: 13px; font-weight: 600; color: #e0f2fe; margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 0 0 16px; }
+    .hero p { font-size: 16.5px; color: #dbeafe; margin: 0 0 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 14.5px; transition: transform .12s, background .12s; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: #0088D2; color: #fff; }
+    .btn-primary:hover { background: #0284c7; }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+    .hero-img { width: 100%; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2); display: block; }
+    section { padding: 54px 0; }
+    .section-title { font-size: 28px; color: #052539; margin: 0 0 10px; }
+    .section-sub { color: #475569; margin: 0 0 28px; font-size: 15.5px; max-width: 720px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px 22px; box-shadow: 0 4px 14px rgba(8,47,73,0.04); }
+    .card h3 { margin: 0 0 8px; font-size: 16.5px; color: #082f49; }
+    .card p { margin: 0; font-size: 14px; color: #475569; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .shots img { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 10px 28px rgba(8,47,73,0.1); display: block; }
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .res-card { display: block; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px 20px; color: #0f172a; transition: border-color .15s, box-shadow .15s; }
+    .res-card:hover { text-decoration: none; border-color: #0284c7; box-shadow: 0 8px 22px rgba(2,132,199,0.12); }
+    .res-card strong { display: block; color: #0284c7; font-size: 15.5px; margin-bottom: 5px; }
+    .res-card span { font-size: 13.5px; color: #475569; }
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #f1f5f9; }
+    th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .iso { display: inline-block; font-size: 11px; color: #64748b; background: #f1f5f9; padding: 1px 6px; border-radius: 5px; margin-left: 4px; }
+    .pill { display: inline-block; font-size: 12px; font-weight: 600; color: #0369a1; background: #e0f2fe; padding: 2px 9px; border-radius: 99px; }
+    code { font-size: 12.5px; color: #0f172a; background: #f1f5f9; padding: 2px 6px; border-radius: 5px; }
+    .disclaimer { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 12px; padding: 18px 20px; color: #78350f; font-size: 14px; }
+    footer { background: #052539; color: #cbd5e1; padding: 34px 0; font-size: 13.5px; }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .foot-links a { color: #bae6fd; }
+    .foot-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="nav-brand" href="https://backpack.travel/">
+        <img src="assets/store-icon-128x128.png" alt="eVisa Autofill Helper" width="36" height="36" style="border-radius:8px;" />
+        <div>
+          <div class="h-font" style="font-weight:700;font-size:17px;line-height:1.1;">eVisa <span style="color:#38bdf8;">Autofill Helper</span></div>
+          <div style="font-size:11.5px;color:#94a3b8;">Open-source tool by <strong style="color:#fff;">backpack.travel</strong></div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="backpack.travel resources">
+        <a href="https://backpack.travel/">backpack.travel</a>
+        <a href="https://backpack.travel/en/visa-free/">Visa-Free &amp; e-Visa</a>
+        <a href="https://backpack.travel/en/entry-rules/">Entry Rules</a>
+        <a href="https://backpack.travel/en/countries/">Countries</a>
+        <a href="https://backpack.travel/en/routes/">Routes</a>
+        <a href="https://github.com/backpack-travel/evisa-autofill-helper">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">For citizens of all 190+ countries &bull; 14 languages &bull; Open Source (MIT)</div>
+        <h1>Fill official e-Visa &amp; arrival cards locally in seconds</h1>
+        <p>Scan your passport right inside Chrome, Edge, Opera, or Firefox, drop your flight or hotel PDF, and prefill multi-step government visa forms across <strong>48 verified official portals</strong> — built by <a href="https://backpack.travel/" style="color:#38bdf8;font-weight:600;">backpack.travel</a>.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/backpack-travel/evisa-autofill-helper">View Source on GitHub</a>
+          <a class="btn btn-ghost" href="https://backpack.travel/en/visa-free/">Check Visa Rules on backpack.travel</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="assets/screenshot-1-autofill-1280x800.png" alt="eVisa Autofill Helper filling an official e-Visa form" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Why travelers use eVisa Autofill Helper</h2>
+      <p class="section-sub">Designed for citizens of all countries worldwide with complete on-device privacy — your passport photo and booking confirmation never leave your browser.</p>
+      <div class="cards">
+        <div class="card">
+          <h3>Private On-Device Scanning</h3>
+          <p>Passport recognition and flight/hotel PDF parsing run completely inside your browser. All personal data stays strictly in session memory and is cleared automatically when you close the browser.</p>
+        </div>
+        <div class="card">
+          <h3>48 Verified Official Portals</h3>
+          <p>Direct links to real government domains so you avoid paid intermediary websites. Updated alongside the <a href="https://backpack.travel/en/entry-rules/">entry rules directory on backpack.travel</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Works for 190+ Nationalities</h3>
+          <p>Supports any international passport and speaks 14 languages: English, Russian, German, Spanish, French, Italian, Portuguese, Turkish, Arabic, Persian, Hindi, Chinese, Japanese, and Korean.</p>
+        </div>
+        <div class="card">
+          <h3>Built-in Safety Guardrails</h3>
+          <p>Never fills verification codes, payments, or legal declarations; never clicks Pay or Submit; alerts you if a portal pre-selects risky "Yes" answers on quarantine or background questions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
+    <div class="container">
+      <h2 class="section-title">Preview</h2>
+      <p class="section-sub">Works seamlessly across Chrome, Microsoft Edge, Opera, and Firefox.</p>
+      <div class="shots">
+        <img src="assets/screenshot-1-autofill-1280x800.png" alt="In-page floating eVisa autofill assistant" loading="lazy" />
+        <img src="assets/screenshot-2-sidepanel-1280x800.png" alt="Side panel 3-step passport and PDF upload" loading="lazy" />
+        <img src="assets/screenshot-3-safety-1280x800.png" alt="Safety guardrails for Yes/No visa questions" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Visa &amp; Travel Guides on backpack.travel</h2>
+      <p class="section-sub">Before applying, check up-to-date visa requirements, allowed stay durations, and country guides by your passport.</p>
+      <div class="resources-grid">
+        <a class="res-card" href="https://backpack.travel/en/visa-free/">
+          <strong>Visa-Free &amp; e-Visa Checker</strong>
+          <span>See which countries are visa-free, e-Visa, or arrival-card only for your passport on backpack.travel.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/en/entry-rules/">
+          <strong>Official Entry Rules</strong>
+          <span>Current entry requirements, digital arrival card deadlines, and airport procedures worldwide.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/en/countries/">
+          <strong>Country Travel Guides</strong>
+          <span>Cities, attractions, budgets, and practical tips for travelers across 190+ countries.</span>
+        </a>
+        <a class="res-card" href="https://backpack.travel/ru/visa-free/">
+          <strong>Визы и правила въезда (RU)</strong>
+          <span>Безвизовые страны, электронные визы и карты въезда на русском языке на backpack.travel.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid #e2e8f0;">
+    <div class="container">
+      <h2 class="section-title">Supported Official Government Portals (48)</h2>
+      <p class="section-sub">Every domain below is an official government portal — zero third-party visa brokers.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Country</th>
+              <th>Official Portal</th>
+              <th>Type</th>
+              <th>Official Domain</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>China</strong> <span class="iso">CN</span></td>
+            <td>China Foreigner Arrival Card (NIA)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>s.nia.gov.cn</code></td>
+          </tr>
+          <tr>
+            <td><strong>Thailand</strong> <span class="iso">TH</span></td>
+            <td>Thailand Digital Arrival Card (TDAC)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>tdac.immigration.go.th</code></td>
+          </tr>
+          <tr>
+            <td><strong>Singapore</strong> <span class="iso">SG</span></td>
+            <td>SG Arrival Card (SGAC)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>eservices.ica.gov.sg</code></td>
+          </tr>
+          <tr>
+            <td><strong>Sri Lanka</strong> <span class="iso">LK</span></td>
+            <td>Sri Lanka Electronic Travel Authorization (ETA)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>eta.gov.lk</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cuba</strong> <span class="iso">CU</span></td>
+            <td>D&#39;Viajeros</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>dviajeros.mitrans.gob.cu</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cambodia</strong> <span class="iso">KH</span></td>
+            <td>Cambodia e-Arrival (CeA)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>arrival.gov.kh</code></td>
+          </tr>
+          <tr>
+            <td><strong>India</strong> <span class="iso">IN</span></td>
+            <td>Indian e-Visa (e-Tourist)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>indianvisaonline.gov.in</code></td>
+          </tr>
+          <tr>
+            <td><strong>Kenya</strong> <span class="iso">KE</span></td>
+            <td>Kenya Electronic Travel Authorization (eTA)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>etakenya.go.ke</code></td>
+          </tr>
+          <tr>
+            <td><strong>Taiwan</strong> <span class="iso">TW</span></td>
+            <td>TWAC Taiwan Arrival Card</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>twac.immigration.gov.tw</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vietnam</strong> <span class="iso">VN</span></td>
+            <td>Vietnam National Electronic Visa System</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.gov.vn</code></td>
+          </tr>
+          <tr>
+            <td><strong>Malaysia</strong> <span class="iso">MY</span></td>
+            <td>Malaysia Digital Arrival Card (MDAC)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>imigresen-online.imi.gov.my</code></td>
+          </tr>
+          <tr>
+            <td><strong>Indonesia</strong> <span class="iso">ID</span></td>
+            <td>All Indonesia Digital Arrival Card</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>allindonesia.imigrasi.go.id</code></td>
+          </tr>
+          <tr>
+            <td><strong>Indonesia / Bali</strong> <span class="iso">ID</span></td>
+            <td>Indonesia e-VOA (Imigrasi)</td>
+            <td><span class="pill">Online Form</span></td>
+            <td><code>evisa.imigrasi.go.id</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cambodia</strong> <span class="iso">KH</span></td>
+            <td>Cambodia e-Visa (Tourist T-Class)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.gov.kh</code></td>
+          </tr>
+          <tr>
+            <td><strong>Egypt</strong> <span class="iso">EG</span></td>
+            <td>Egypt e-Visa Portal</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>visa2egypt.gov.eg</code></td>
+          </tr>
+          <tr>
+            <td><strong>Oman</strong> <span class="iso">OM</span></td>
+            <td>Oman Royal Police e-Visa (ROP)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.rop.gov.om</code></td>
+          </tr>
+          <tr>
+            <td><strong>Mauritius</strong> <span class="iso">MU</span></td>
+            <td>Mauritius All-in-One Travel Digital Form</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>safemauritius.govmu.org</code></td>
+          </tr>
+          <tr>
+            <td><strong>Tanzania / Zanzibar</strong> <span class="iso">TZ</span></td>
+            <td>Tanzania Immigration e-Visa</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>visa.immigration.go.tz</code></td>
+          </tr>
+          <tr>
+            <td><strong>Nepal</strong> <span class="iso">NP</span></td>
+            <td>Nepal Online Tourist Visa (Pre-Arrival)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>nepaliport.immigration.gov.np</code></td>
+          </tr>
+          <tr>
+            <td><strong>Jamaica</strong> <span class="iso">JM</span></td>
+            <td>Jamaica Electronic C5 Immigration/Customs Form</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>enterjamaica.gov.jm</code></td>
+          </tr>
+          <tr>
+            <td><strong>Colombia</strong> <span class="iso">CO</span></td>
+            <td>Colombia Check-Mig</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>apps.migracioncolombia.gov.co</code></td>
+          </tr>
+          <tr>
+            <td><strong>Dominican Republic</strong> <span class="iso">DO</span></td>
+            <td>Dominican Republic E-Ticket</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>eticket.migracion.gob.do</code></td>
+          </tr>
+          <tr>
+            <td><strong>Philippines</strong> <span class="iso">PH</span></td>
+            <td>Philippines eTravel (eGovPH)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>etravel.gov.ph</code></td>
+          </tr>
+          <tr>
+            <td><strong>South Korea</strong> <span class="iso">KR</span></td>
+            <td>Korea Electronic Arrival Card (e-Arrival)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>e-arrivalcard.go.kr</code></td>
+          </tr>
+          <tr>
+            <td><strong>New Zealand</strong> <span class="iso">NZ</span></td>
+            <td>New Zealand Traveller Declaration (NZTD)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>travellerdeclaration.govt.nz</code></td>
+          </tr>
+          <tr>
+            <td><strong>Azerbaijan</strong> <span class="iso">AZ</span></td>
+            <td>Azerbaijan ASAN Visa</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.gov.az</code></td>
+          </tr>
+          <tr>
+            <td><strong>Mexico</strong> <span class="iso">MX</span></td>
+            <td>Mexico Electronic Authorization (SAE — INM)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>inm.gob.mx</code></td>
+          </tr>
+          <tr>
+            <td><strong>Laos</strong> <span class="iso">LA</span></td>
+            <td>Lao Official eVisa</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>laoevisa.gov.la</code></td>
+          </tr>
+          <tr>
+            <td><strong>Uzbekistan</strong> <span class="iso">UZ</span></td>
+            <td>Uzbekistan Official e-Visa Portal</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>e-visa.gov.uz</code></td>
+          </tr>
+          <tr>
+            <td><strong>Seychelles</strong> <span class="iso">SC</span></td>
+            <td>Seychelles Electronic Border System (SEBS)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>seychelles.govtas.com</code></td>
+          </tr>
+          <tr>
+            <td><strong>Saudi Arabia</strong> <span class="iso">SA</span></td>
+            <td>Visit Saudi eVisa (ksavisa.sa / visitsaudi.com)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>visa.visitsaudi.com</code></td>
+          </tr>
+          <tr>
+            <td><strong>Russia (Unified e-Visa)</strong> <span class="iso">RU</span></td>
+            <td>Russia Unified Electronic Visa (evisa.kdmid.ru)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.kdmid.ru</code></td>
+          </tr>
+          <tr>
+            <td><strong>Bermuda</strong> <span class="iso">BM</span></td>
+            <td>Bermuda Arrival Card</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>bermudaarrivalcard.com</code></td>
+          </tr>
+          <tr>
+            <td><strong>Aruba</strong> <span class="iso">AW</span></td>
+            <td>Aruba Online ED-Card</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>edcardaruba.aw</code></td>
+          </tr>
+          <tr>
+            <td><strong>Curaçao</strong> <span class="iso">CW</span></td>
+            <td>Curaçao Digital Immigration Card (DI-Card)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>dicardcuracao.com</code></td>
+          </tr>
+          <tr>
+            <td><strong>Barbados</strong> <span class="iso">BB</span></td>
+            <td>Barbados Online Immigration &amp; Customs Form</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>travelform.gov.bb</code></td>
+          </tr>
+          <tr>
+            <td><strong>Cape Verde</strong> <span class="iso">CV</span></td>
+            <td>Cape Verde EASE Pre-Registration</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>ease.gov.cv</code></td>
+          </tr>
+          <tr>
+            <td><strong>Georgia</strong> <span class="iso">GE</span></td>
+            <td>Georgia Official e-Visa Portal</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.gov.ge</code></td>
+          </tr>
+          <tr>
+            <td><strong>Jordan</strong> <span class="iso">JO</span></td>
+            <td>Jordan MOI e-Visa</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>eservices.moi.gov.jo</code></td>
+          </tr>
+          <tr>
+            <td><strong>Kuwait</strong> <span class="iso">KW</span></td>
+            <td>Kuwait MOI e-Visa</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.moi.gov.kw</code></td>
+          </tr>
+          <tr>
+            <td><strong>United States</strong> <span class="iso">US</span></td>
+            <td>U.S. ESTA (Electronic System for Travel Authorization)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>esta.cbp.dhs.gov</code></td>
+          </tr>
+          <tr>
+            <td><strong>Canada</strong> <span class="iso">CA</span></td>
+            <td>Canada Electronic Travel Authorization (eTA)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>canada.ca</code></td>
+          </tr>
+          <tr>
+            <td><strong>United Kingdom</strong> <span class="iso">GB</span></td>
+            <td>UK Electronic Travel Authorisation (ETA)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>gov.uk</code></td>
+          </tr>
+          <tr>
+            <td><strong>Australia</strong> <span class="iso">AU</span></td>
+            <td>Australia ETA (601) / eVisitor (651) / Visitor (600)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>immi.homeaffairs.gov.au</code></td>
+          </tr>
+          <tr>
+            <td><strong>South Korea (K-ETA)</strong> <span class="iso">KR</span></td>
+            <td>Korea Electronic Travel Authorization (K-ETA)</td>
+            <td><span class="pill">eTA / Travel Authorization</span></td>
+            <td><code>k-eta.go.kr</code></td>
+          </tr>
+          <tr>
+            <td><strong>Japan</strong> <span class="iso">JP</span></td>
+            <td>Japan eVISA System (MOFA)</td>
+            <td><span class="pill">Tourist e-Visa</span></td>
+            <td><code>evisa.mofa.go.jp</code></td>
+          </tr>
+          <tr>
+            <td><strong>India</strong> <span class="iso">IN</span></td>
+            <td>India e-Arrival Card (Bureau of Immigration)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>indianvisaonline.gov.in</code></td>
+          </tr>
+          <tr>
+            <td><strong>Vietnam</strong> <span class="iso">VN</span></td>
+            <td>Vietnam Pre-Arrival Information (Immigration Department)</td>
+            <td><span class="pill">Digital Arrival Card</span></td>
+            <td><code>prearrival.immigration.gov.vn</code></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer" style="margin-top:28px;">
+        <strong>Important Disclaimer:</strong> eVisa Autofill Helper is an independent open-source convenience tool by <a href="https://backpack.travel/" style="color:#92400e;font-weight:700;text-decoration:underline;">backpack.travel</a> designed solely to reduce routine typing. It is not affiliated with any government authority. You are solely responsible for checking every filled field and submitting your visa or arrival card application. Read our <a href="https://backpack.travel/en/privacy/" style="color:#92400e;font-weight:700;text-decoration:underline;">Privacy Policy</a>.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container foot-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>Built by</span>
+        <a href="https://backpack.travel/" style="display:inline-flex;align-items:baseline;gap:1px;text-decoration:none;">
+          <img src="assets/backpack-logo-light.svg" alt="backpack.travel" height="18" style="transform:translateY(2px);" />
+          <span style="color:#38bdf8;font-weight:700;font-size:14px;">.travel</span>
+        </a>
+      </div>
+      <div class="foot-links">
+        <a href="https://backpack.travel/">Home</a>
+        <a href="https://backpack.travel/en/visa-free/">Visas</a>
+        <a href="https://backpack.travel/en/entry-rules/">Entry Rules</a>
+        <a href="https://backpack.travel/en/countries/">Countries</a>
+        <a href="https://backpack.travel/en/routes/">Routes</a>
+        <a href="https://backpack.travel/en/privacy/">Privacy Policy</a>
+        <a href="https://github.com/backpack-travel/evisa-autofill-helper">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

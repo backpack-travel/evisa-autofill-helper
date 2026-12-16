@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "eVisa Autofill Helper by backpack.travel"
+  },
+  "extDesc": {
+    "message": "Helper that scans your passport in the browser to prefill e-Visa & arrival card forms. Always verify every field yourself."
+  },
+  "actionTitle": {
+    "message": "eVisa Autofill Helper by backpack.travel"
+  }
+}
