@@ -301,7 +301,7 @@
       letter-spacing: -0.01em;
     }
     .foot-brand a:hover { opacity: 0.85; }
-    .foot-brand img { height: 22px; width: auto; display: block; }
+    .foot-brand img { height: 14px; width: auto; display: block; transform: translateY(1px); }
     .foot-brand .tld { font-size: 11.5px; color: #0088D2; font-weight: 700; }
     .foot-links {
       display: flex;
